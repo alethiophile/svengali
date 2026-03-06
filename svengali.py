@@ -231,7 +231,8 @@ def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: 
         current += 1
         
         if not verbose and not dry_run:
-            click.echo(f"\r\033[KFetching: {title_url} [{current}/{total_stories}]", nl=False)
+            url_string = f"{title_url:70s}"
+            click.echo(f"\r\033[KFetching: {url_string} [{current}/{total_stories}]", nl=False)
         
         story_dir = mirror_path / title_url
         tags_file = story_dir / "tags.json"
