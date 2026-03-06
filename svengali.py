@@ -134,7 +134,7 @@ def parse_titles_index(titles_path: Path) -> dict[str, str]:
     return stories
 
 
-def parse_story_index(index_path: Path) -> tuple[str, str, list[str]]:
+def parse_story_index(index_path: Path) -> tuple[str, str, list[str], list[str]]:
     from bs4 import Tag
     
     with open(index_path) as f:
@@ -149,6 +149,14 @@ def parse_story_index(index_path: Path) -> tuple[str, str, list[str]]:
         author_link = byline.find("a")
         if isinstance(author_link, Tag):
             author = author_link.get_text(strip=True)
+    
+    codes = []
+    codes_div = soup.find("div", class_="storyCodes")
+    if isinstance(codes_div, Tag):
+        for link in codes_div.find_all("a"):
+            code = link.get_text(strip=True)
+            if code:
+                codes.append(code)
     
     chapters = []
     
@@ -170,7 +178,7 @@ def parse_story_index(index_path: Path) -> tuple[str, str, list[str]]:
                 if isinstance(href, str):
                     chapters.append(href.replace(".html", ""))
     
-    return title_name, author, chapters
+    return title_name, author, chapters, codes
 
 
 def ids_to_tags(tag_ids: list, tag_lookup: dict) -> list[str]:
@@ -210,14 +218,21 @@ def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: 
         click.echo(f"Loaded {len(tag_lookup)} tags")
     
     stories = parse_titles_index(titles_path)
+    total_stories = len(stories)
     if verbose:
-        click.echo(f"Found {len(stories)} stories in Titles index")
+        click.echo(f"Found {total_stories} stories in Titles index")
     
     processed = 0
     skipped = 0
     errors = 0
+    current = 0
     
     for title_url, expected_title in stories.items():
+        current += 1
+        
+        if not verbose and not dry_run:
+            click.echo(f"\r\033[KFetching: {title_url} [{current}/{total_stories}]", nl=False)
+        
         story_dir = mirror_path / title_url
         tags_file = story_dir / "tags.json"
         
@@ -238,7 +253,7 @@ def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: 
                 click.echo(f"Skipping {title_url} (tags.json exists)")
             continue
         
-        title_name, author, chapters = parse_story_index(index_file)
+        title_name, author, chapters, codes = parse_story_index(index_file)
         
         if not chapters:
             if verbose:
@@ -275,6 +290,7 @@ def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: 
             "title_url": title_url,
             "title_name": title_name,
             "author": author,
+            "mcstories_codes": codes,
             "title_tag_ids": title_tag_ids,
             "title_tags": ids_to_tags(title_tag_ids, tag_lookup),
             "chapters": {},
@@ -313,6 +329,9 @@ def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: 
         
         processed += 1
         time.sleep(delay)
+    
+    if not verbose and not dry_run and current > 0:
+        click.echo("")
     
     click.echo(f"Done: {processed} processed, {skipped} skipped, {errors} errors")
 
