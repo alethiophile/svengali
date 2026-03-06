@@ -84,6 +84,7 @@
             font-size: 8pt;
             display: flex;
             flex-direction: column;
+            text-align: left;
         }
         
         #sv-panel.hidden {
@@ -401,10 +402,38 @@
         
         .ui-dialog {
             z-index: 9999999 !important;
+            background: #fff;
+            border: 1px solid #4297d7;
+            padding: 0;
+        }
+        
+        .ui-dialog .ui-dialog-titlebar {
+            background: #a6c9e2;
+            border-bottom: 1px solid #4297d7;
+            padding: 5px 10px;
+        }
+        
+        .ui-dialog .ui-dialog-title {
+            font-family: Verdana, helvetica, arial, sans-serif;
+            font-size: 8pt;
+            font-weight: bold;
+        }
+        
+        .ui-dialog .ui-dialog-content {
+            background: #fff;
+            padding: 10px;
+        }
+        
+        .ui-dialog .ui-dialog-buttonpane {
+            background: #e6e6e6;
+            border-top: 1px solid #4297d7;
+            padding: 5px 10px;
         }
         
         .ui-widget-overlay {
             z-index: 9999998 !important;
+            background: #000;
+            opacity: 0.3;
         }
     `);
 
