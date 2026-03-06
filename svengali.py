@@ -4,6 +4,7 @@
 # dependencies = [
 #     "click",
 #     "requests",
+#     "types-requests",
 #     "beautifulsoup4",
 #     "lxml",
 # ]
@@ -13,11 +14,11 @@ import json
 import re
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
-import click
-import requests
-from bs4 import BeautifulSoup
+import click  # type: ignore[import-not-found]
+import requests  # type: ignore[import-untyped]
+from bs4 import BeautifulSoup  # type: ignore[import-not-found]
 
 
 API_BASE = "https://www.gregariousfrog.com/svengali/servers"
@@ -37,7 +38,7 @@ def parse_jsonp(text: str) -> Any:
     return json.loads(text)
 
 
-def fetch_api(endpoint: str, params: dict, verbose: bool = False) -> dict | None:
+def fetch_api(endpoint: str, params: dict[str, Any], verbose: bool = False) -> dict[str, Any] | None:
     url = f"{API_BASE}/{endpoint}"
     params = {**params, "callback": "jsonp"}
     
@@ -47,7 +48,10 @@ def fetch_api(endpoint: str, params: dict, verbose: bool = False) -> dict | None
                 click.echo(f"  Fetching {endpoint} with params: {params}")
             resp = requests.get(url, params=params, headers=API_HEADERS, timeout=30)
             resp.raise_for_status()
-            return parse_jsonp(resp.text)
+            result = parse_jsonp(resp.text)
+            if isinstance(result, dict):
+                return result
+            return None
         except requests.RequestException as e:
             if attempt < 2:
                 wait = (attempt + 1) * 2
@@ -57,9 +61,14 @@ def fetch_api(endpoint: str, params: dict, verbose: bool = False) -> dict | None
             else:
                 click.echo(f"  Error fetching {endpoint}: {e}", err=True)
                 return None
+    return None
 
 
-def build_tag_lookup(tag_data: dict, lookup: dict | None = None, path: list | None = None) -> dict:
+def build_tag_lookup(
+    tag_data: dict[str, Any],
+    lookup: dict[str, dict[str, Any]] | None = None,
+    path: list[Any] | None = None,
+) -> dict[str, dict[str, Any]]:
     if lookup is None:
         lookup = {}
     if path is None:
@@ -79,14 +88,14 @@ def build_tag_lookup(tag_data: dict, lookup: dict | None = None, path: list | No
     return lookup
 
 
-def get_tag_hierarchy(mirror_path: Path, force: bool, verbose: bool) -> dict:
+def get_tag_hierarchy(mirror_path: Path, force: bool, verbose: bool) -> dict[str, Any]:
     tags_file = mirror_path / "tags.json"
     
     if tags_file.exists() and not force:
         if verbose:
             click.echo("Loading existing tag hierarchy from tags.json")
         with open(tags_file) as f:
-            return json.load(f)
+            return cast(dict[str, Any], json.load(f))
     
     if verbose:
         click.echo("Fetching tag hierarchy from API...")
@@ -181,7 +190,7 @@ def parse_story_index(index_path: Path) -> tuple[str, str, list[str], list[str]]
     return title_name, author, chapters, codes
 
 
-def ids_to_tags(tag_ids: list, tag_lookup: dict) -> list[str]:
+def ids_to_tags(tag_ids: list[Any], tag_lookup: dict[str, dict[str, Any]]) -> list[str]:
     tags = []
     for tid in tag_ids:
         tag_info = tag_lookup.get(str(tid))
@@ -190,18 +199,18 @@ def ids_to_tags(tag_ids: list, tag_lookup: dict) -> list[str]:
     return tags
 
 
-@click.group()
-def cli():
+@click.group()  # type: ignore[untyped-decorator]
+def cli() -> None:
     pass
 
 
-@cli.command()
-@click.argument("mirror_path", type=click.Path(exists=True, file_okay=False, path_type=Path))
-@click.option("--delay", default=1.0, show_default=True, help="Seconds between API requests")
-@click.option("--force", is_flag=True, help="Re-fetch even if tags.json exists")
-@click.option("--dry-run", is_flag=True, help="Show what would be done without fetching")
-@click.option("-v", "--verbose", is_flag=True, help="Show progress details")
-def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: bool):
+@cli.command()  # type: ignore[untyped-decorator]
+@click.argument("mirror_path", type=click.Path(exists=True, file_okay=False, path_type=Path))  # type: ignore[untyped-decorator]
+@click.option("--delay", default=1.0, show_default=True, help="Seconds between API requests")  # type: ignore[untyped-decorator]
+@click.option("--force", is_flag=True, help="Re-fetch even if tags.json exists")  # type: ignore[untyped-decorator]
+@click.option("--dry-run", is_flag=True, help="Show what would be done without fetching")  # type: ignore[untyped-decorator]
+@click.option("-v", "--verbose", is_flag=True, help="Show progress details")  # type: ignore[untyped-decorator]
+def fetch(mirror_path: Path, delay: float, force: bool, dry_run: bool, verbose: bool) -> None:
     """Fetch tags for all stories in a local MCStories mirror."""
     
     titles_path = mirror_path / "Titles"
