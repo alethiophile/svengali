@@ -306,19 +306,20 @@
             background: #f5f5f5;
         }
         
-        #sv-search-results .story-link {
-            cursor: pointer;
+        #sv-search-results a {
+            color: #4297d7;
+            text-decoration: none;
         }
         
-        #sv-search-results .story-link:hover {
+        #sv-search-results a:hover {
             text-decoration: underline;
         }
         
-        span.fd { color: DarkGreen; }
-        span.md { color: GoldenRod; }
-        span.ff { color: DarkRed; }
-        span.mm { color: DarkCyan; }
-        span.mg { color: DarkMagenta; }
+        #sv-search-results a.fd { color: DarkGreen; }
+        #sv-search-results a.md { color: GoldenRod; }
+        #sv-search-results a.ff { color: DarkRed; }
+        #sv-search-results a.mm { color: DarkCyan; }
+        #sv-search-results a.mg { color: DarkMagenta; }
         
         #sv-attitude-menu {
             position: fixed;
@@ -949,6 +950,12 @@
             });
             
             displaySearchResults(data.Titles || [], true);
+            
+            sessionStorage.setItem('svSearchState', JSON.stringify({
+                tagIds: tagIds,
+                tagNames: tagNames,
+                results: data.Titles || []
+            }));
         } catch (e) {
             console.error('Search failed:', e);
             $('#sv-search-results').html('<p style="padding: 10px;">Search failed. Please try again.</p>');
@@ -997,19 +1004,15 @@
                 : titleName;
             
             const row = $('<tr>');
-            const nameCell = $('<td>')
-                .attr('title', titleName)
-                .addClass('story-link')
-                .on('click', () => {
-                    window.location.href = `/${titleUrl}/`;
-                });
+            const nameCell = $('<td>').attr('title', titleName);
             
-            const nameSpan = $('<span>')
+            const nameLink = $('<a>')
+                .attr('href', `/${titleUrl}/`)
                 .attr('url', titleUrl)
                 .addClass(titleClass)
                 .text(displayTitle);
             
-            nameCell.append(nameSpan);
+            nameCell.append(nameLink);
             row.append(nameCell);
             
             if (showPercent) {
@@ -1326,6 +1329,27 @@
         return panel;
     }
 
+    function restoreSearchState() {
+        const saved = sessionStorage.getItem('svSearchState');
+        if (!saved) return false;
+        
+        try {
+            const state = JSON.parse(saved);
+            if (state.tagIds && state.results) {
+                $('#sv-tab-search-header').removeClass('hidden');
+                showTab('search');
+                $('#sv-search-criteria').html(
+                    `<span class="flatlink" title="${state.tagNames}">Tag Search</span>`
+                );
+                displaySearchResults(state.results, true);
+                return true;
+            }
+        } catch (e) {
+            sessionStorage.removeItem('svSearchState');
+        }
+        return false;
+    }
+
     async function init() {
         if (document.getElementById('sv-panel')) {
             console.log('Svengali already initialized, skipping');
@@ -1355,9 +1379,16 @@
         
         currentPage = parseCurrentPage();
         
+        const hasSearchState = restoreSearchState();
+        
         if (currentPage.type === 'whatsnew' || currentPage.type === 'unknown') {
-            $('#sv-splash').show();
-            $('#sv-tabs').removeClass('visible');
+            if (hasSearchState) {
+                $('#sv-splash').hide();
+                $('#sv-tabs').addClass('visible');
+            } else {
+                $('#sv-splash').show();
+                $('#sv-tabs').removeClass('visible');
+            }
             return;
         }
         
