@@ -233,37 +233,39 @@
             cursor: pointer;
         }
         
-        .sv-tag-list {
+        .taglist {
             flex: 1;
             overflow: auto;
             padding: 2px 5px;
+            list-style: none;
+            margin: 0;
         }
         
-        .sv-tag-list ul {
+        .taglist ul {
             list-style: none;
             margin: 0;
             padding: 0;
         }
         
-        .sv-tag-list li {
+        .taglist li {
             padding: 2px 0 2px 15px;
             background-repeat: no-repeat;
             background-position: 0 3px;
             cursor: default;
         }
         
-        .sv-tag-list li.rightarrow { background-image: url('${IMAGES.bulletArrow}'); }
-        .sv-tag-list li.pro { background-image: url('${IMAGES.bulletGreen}'); }
-        .sv-tag-list li.curious { background-image: url('${IMAGES.bulletYellow}'); }
-        .sv-tag-list li.neutral { background-image: url('${IMAGES.bulletBlue}'); }
-        .sv-tag-list li.anti { background-image: url('${IMAGES.bulletRed}'); }
-        .sv-tag-list li.squick { background-image: url('${IMAGES.bulletBlack}'); }
+        .taglist li.rightarrow { background-image: url('${IMAGES.bulletArrow}'); }
+        .taglist li.pro { background-image: url('${IMAGES.bulletGreen}'); }
+        .taglist li.curious { background-image: url('${IMAGES.bulletYellow}'); }
+        .taglist li.neutral { background-image: url('${IMAGES.bulletBlue}'); }
+        .taglist li.anti { background-image: url('${IMAGES.bulletRed}'); }
+        .taglist li.squick { background-image: url('${IMAGES.bulletBlack}'); }
         
-        .sv-tag-list span.selected {
+        .taglist span.selected {
             font-weight: bold;
         }
         
-        .sv-tag-list span {
+        .taglist span {
             cursor: pointer;
         }
         
@@ -370,23 +372,6 @@
         .sv-dialog .blue-box {
             border: 1px solid #4297d7;
             padding: 3px;
-        }
-        
-        .sv-dialog .taglist {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .sv-dialog .taglist li {
-            padding: 2px 0 2px 15px;
-            background-repeat: no-repeat;
-            background-position: 0 3px;
-            cursor: pointer;
-        }
-        
-        .sv-dialog .taglist li.selected {
-            font-weight: bold;
         }
         
         .sv-dialog .filter-row {
@@ -1275,7 +1260,7 @@
                             <div class="sv-not-found" id="sv-title-notfound" style="display: none;">
                                 No tags assigned
                             </div>
-                            <div class="sv-tag-list" id="sv-title-tags" style="display: none;"></div>
+                            <div class="taglist" id="sv-title-tags" style="display: none;"></div>
                         </div>
                         <div id="sv-tab-chapter" class="sv-tab-content active">
                             <div id="sv-chapter-gauge" class="sv-gauge">
@@ -1294,7 +1279,7 @@
                             <div class="sv-not-found" id="sv-chapter-notfound" style="display: none;">
                                 No tags assigned
                             </div>
-                            <div class="sv-tag-list" id="sv-chapter-tags" style="display: none;"></div>
+                            <div class="taglist" id="sv-chapter-tags" style="display: none;"></div>
                         </div>
                         <div id="sv-tab-search" class="sv-tab-content">
                             <div id="sv-search-criteria"></div>
