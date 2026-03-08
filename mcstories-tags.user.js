@@ -1337,6 +1337,11 @@
     }
 
     async function init() {
+        if (document.getElementById('sv-panel')) {
+            console.log('Svengali already initialized, skipping');
+            return;
+        }
+        
         loadOptions();
         loadAttitudes();
         
