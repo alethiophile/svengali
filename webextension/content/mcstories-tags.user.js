@@ -1034,7 +1034,10 @@
             
             const row = $('<tr>');
             const nameCell = $('<td>').attr('title', titleName);
-            
+
+            // we prefix the title classes with sv-, so that they
+            // don't share names and hence styles with the parent page
+            // classes
             const nameLink = $('<a>')
                 .attr('href', `/${titleUrl}/`)
                 .attr('url', titleUrl)
