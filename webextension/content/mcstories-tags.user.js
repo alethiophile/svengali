@@ -313,6 +313,7 @@
         
         #sv-search-results a:hover {
             text-decoration: underline;
+            background: transparent;
         }
         
         #sv-search-results a.sv-fd { color: DarkGreen; }
