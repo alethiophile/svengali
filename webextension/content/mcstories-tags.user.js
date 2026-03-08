@@ -10,10 +10,6 @@
 // @match        http://mcstories.com/*
 // @require      https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js
 // @require      https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js
-// @grant        GM_addStyle
-// @grant        GM_getValue
-// @grant        GM_setValue
-// @grant        GM_deleteValue
 // @grant        GM_xmlhttpRequest
 // @connect      www.gregariousfrog.com
 // @run-at       document-end
@@ -22,28 +18,28 @@
 (function() {
     'use strict';
 
-    // WebExtension compatibility layer
-    if (typeof GM_addStyle === 'undefined') {
-        window.GM_addStyle = function(css) {
-            const style = document.createElement('style');
-            style.textContent = css;
-            document.head.appendChild(style);
-        };
-        window.GM_getValue = function(key, defaultValue) {
-            const val = localStorage.getItem('svengali_' + key);
-            return val !== null ? val : defaultValue;
-        };
-        window.GM_setValue = function(key, value) {
-            localStorage.setItem('svengali_' + key, value);
-        };
-        window.GM_deleteValue = function(key) {
-            localStorage.removeItem('svengali_' + key);
-        };
-    }
-
     const API_BASE = 'https://www.gregariousfrog.com/svengali/servers';
     const TAG_CACHE_TTL = 24 * 60 * 60 * 1000;
     const PANEL_WIDTH = 300;
+
+    function addStyle(css) {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.head.appendChild(style);
+    }
+
+    function getValue(key, defaultValue) {
+        const val = localStorage.getItem('sv_' + key);
+        return val !== null ? val : defaultValue;
+    }
+
+    function setValue(key, value) {
+        localStorage.setItem('sv_' + key, value);
+    }
+
+    function deleteValue(key) {
+        localStorage.removeItem('sv_' + key);
+    }
 
     const IMAGES = {
         expandLeft: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAK3RFWHRDcmVhdGlvbiBUaW1lAE1vIDI0IEZlYiAyMDAzIDE3OjU1OjQ4ICswMTAwQSWJVgAAAAd0SU1FB9MCGhU2Afns4MIAAAAJcEhZcwAACvAAAArwAUKsNJgAAAAEZ0FNQQAAsY8L/GEFAAACZklEQVR42rWTXUiTURjHn3P2fuw7jBmVNLdRqBe1WciaNxWFVzEZgt5YUPRB2U2wggKL8Lobrcs+IIKYLekmqgu7KGdBiPQ5pzlR25ytOd937t3m+9F5t3Jb4lX0wHkvzu9//ud5/i8H4L+U8+FA87GhDOwLXF/HXA/6m7oeL0DjrQsbHA6e7Lg2Ir+OCsruE28yVWzv01OdN0bl0Iyg2H2BuLpF/SVwWu3SwH6PDT0fTwIvYmaN7RlqrnfI/S1uK3o2noKchLTVBgdGzYzybdDra9W/neZBAIYYoBJrfbGJYZIBb7tH926Kh7yGgaxUYmWDQvyut9O562tiFeKcCBzCxEDBhCBAmXvtPtfO8OIqxHjCyPaKgnHZwPPk4sE2Wwev0cHkzzzEyOQiTW4QswDuR/5DR+w+DrEwsZSH7zyAxJCzmCq2UHSx1NFXHY1bYZaTICZgECkyuo6MiGS03WborW8gbFmC+RUMEv2b0aV4igbZvJhOi6RlmYJibixLFhExDOQKosBJGJYUCmT6DyOLxpUG5rMjoRlJMRqJO1sW6fRKKk33vB+LK0hvANBWMA1bNoCXh4cTi8t9BZ4DMOjLImMNgldHg7PR5G1JyKmGZcZWZFCsYFvfj3Bk2KgjuWpVoTqrQkS9COhaf/Lj9JjRxJaYljCKxdUGJDFgHd25DxMJyxYGsNohRZOPGWDQlZdNdV2FTxGuppYBpG5TFRms1f2muEhtO44n5yT3DtIAZSQ/7ZJcZHcapgqy5Yx+fkFpsZImaMxv/JhOh6+Y/J/noCd6fj2L3Nx8+UsKukPn/vnRqvULKB7fN9xJ8goAAAAASUVORK5CYII=',
@@ -85,7 +81,7 @@
     let titleData = null;
     let chapterData = null;
 
-    GM_addStyle(`
+    addStyle(`
         * {
             box-sizing: border-box;
         }
@@ -503,7 +499,7 @@
     }
 
     function loadOptions() {
-        const saved = GM_getValue('options', '');
+        const saved = getValue('options', '');
         if (!saved) {
             console.log("no saved options");
             return;
@@ -524,11 +520,11 @@
         for (const key in options) {
             parts.push(`${key}=${options[key]}`);
         }
-        GM_setValue('options', parts.join(';'));
+        setValue('options', parts.join(';'));
     }
 
     function loadAttitudes() {
-        const saved = GM_getValue('attitudes', '');
+        const saved = getValue('attitudes', '');
         if (!saved) return;
         
         saved.split(';').forEach(pair => {
@@ -544,7 +540,7 @@
         for (const tagId in myAttitudes) {
             parts.push(`${tagId},${myAttitudes[tagId]}`);
         }
-        GM_setValue('attitudes', parts.join(';'));
+        setValue('attitudes', parts.join(';'));
     }
 
     function getAttitudeCSS(tagId, tagable) {
@@ -557,7 +553,7 @@
     }
 
     async function loadTagHierarchy() {
-        const cached = GM_getValue('tagHierarchy', null);
+        const cached = getValue('tagHierarchy', null);
         if (cached) {
             try {
                 const parsed = JSON.parse(cached);
@@ -568,7 +564,7 @@
         }
         
         const data = await fetchAPI('GetTagList.php', {});
-        GM_setValue('tagHierarchy', JSON.stringify({
+        setValue('tagHierarchy', JSON.stringify({
             timestamp: Date.now(),
             data: data
         }));
