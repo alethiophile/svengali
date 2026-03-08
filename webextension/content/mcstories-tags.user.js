@@ -342,11 +342,14 @@
         
         #sv-attitude-menu a {
             display: block;
-            padding: 3px 10px;
+            padding: 3px 10px 3px 20px;
             color: #333;
             text-decoration: none;
             background-repeat: no-repeat;
             background-position: 6px center;
+            font-family: Verdana, helvetica, arial, sans-serif;
+            font-size: 8pt;
+            text-align: left;
         }
         
         #sv-attitude-menu a:hover {
@@ -357,6 +360,12 @@
         #sv-attitude-menu li.separator {
             border-top: 1px solid #ccc;
         }
+        
+        #sv-attitude-menu a.pro { background-image: url('${IMAGES.bulletGreen}'); }
+        #sv-attitude-menu a.curious { background-image: url('${IMAGES.bulletYellow}'); }
+        #sv-attitude-menu a.neutral { background-image: url('${IMAGES.bulletBlue}'); }
+        #sv-attitude-menu a.anti { background-image: url('${IMAGES.bulletRed}'); }
+        #sv-attitude-menu a.squick { background-image: url('${IMAGES.bulletBlack}'); }
         
         .sv-dialog {
             font-family: Verdana, helvetica, arial, sans-serif;
@@ -635,6 +644,7 @@
             const li = $('<li>').toggleClass('separator', att.separator);
             const a = $('<a>')
                 .attr('href', '#' + code)
+                .addClass(att.css)
                 .text(att.name)
                 .on('click', (e) => {
                     e.preventDefault();
