@@ -200,19 +200,20 @@
             display: flex;
         }
         
-        #sv-gauge {
+        .sv-gauge {
             padding: 5px;
         }
         
-        #sv-gauge table {
+        .sv-gauge table {
             width: 100%;
             height: 15px;
             border: 1px solid #4297d7;
             border-collapse: collapse;
             cursor: help;
+            margin: 0;
         }
         
-        #sv-gauge td {
+        .sv-gauge td {
             padding: 0;
         }
         
@@ -620,7 +621,7 @@
     }
 
     function cloneMasterTags() {
-        return masterTags.clone();
+        return masterTags.clone(true);
     }
 
     function showAttitudeMenu(e, span) {
@@ -707,12 +708,13 @@
     }
 
     function preferenceGauge($table, pos, cur, neu, neg, sqk) {
-        const showNeutral = options.showNeutralInGauge;
+        let showNeutral = options.showNeutralInGauge;
         let total = pos + cur + (showNeutral ? neu : 0) + neg + sqk;
         
         if (total === 0) {
             neu = 1;
             total = 1;
+            showNeutral = true;
         }
         
         const tooltip = [
