@@ -486,18 +486,28 @@
                     }
                 });
             });
-        } else {
-            return fetch(url, {
-                headers: {
-                    'Accept': 'text/javascript, application/javascript, */*; q=0.01',
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-            .then(response => response.text())
-            .then(text => {
-                const match = text.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
-                return match ? JSON.parse(match[1]) : JSON.parse(text);
+        } else if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+            return new Promise((resolve, reject) => {
+                chrome.runtime.sendMessage({ type: 'sv-fetch', url: url }, response => {
+                    if (chrome.runtime.lastError) {
+                        reject(new Error(chrome.runtime.lastError.message));
+                    } else if (response && response.error) {
+                        reject(new Error(response.error));
+                    } else if (response && response.text) {
+                        try {
+                            const match = response.text.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
+                            const data = match ? JSON.parse(match[1]) : JSON.parse(response.text);
+                            resolve(data);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    } else {
+                        reject(new Error('No response from background script'));
+                    }
+                });
             });
+        } else {
+            throw new Error('No cross-origin request method available');
         }
     }
 
