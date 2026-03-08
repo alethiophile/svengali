@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Svengali",
-    "version": "1.0",
+    "version": "0.0.3",
     "description": "Display gregariousfrog tags on mcstories.com",
     "author": "Svengali",
 
@@ -20,7 +20,7 @@
     ],
 
     "background": {
-        "service_worker": "background.js"
+        "scripts": ["background.js"]
     },
 
     "content_scripts": [
