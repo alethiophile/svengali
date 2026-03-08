@@ -360,6 +360,7 @@
         .sv-dialog {
             font-family: Verdana, helvetica, arial, sans-serif;
             font-size: 8pt;
+            text-align: left;
         }
         
         .sv-dialog .ui-widget-header {
@@ -834,6 +835,9 @@
         
         preferenceGauge($gauge, pos, cur, neu, neg, sqk);
         
+        $('#sv-tab-title-header').removeClass('hidden');
+        setTabHeader('title', 'Tags');
+
         $('#sv-title-loading').hide();
         $('#sv-title-tags').show();
     }
@@ -846,14 +850,24 @@
         resetTags($list, false, false);
         
         const tagIds = data.ChapterTags || [];
+        const titleTags = data.TitleTags || [];
+        
+        if (titleTags.length === 0) {
+            $('#sv-tab-title-header').addClass('hidden');
+            setTabHeader('chapter', 'Tags');
+        } else {
+            $('#sv-tab-title-header').removeClass('hidden');
+            setTabHeader('title', 'Title Tags');
+            setTabHeader('chapter', 'Chapter Tags');
+        }
         
         if (tagIds.length === 0) {
             $('#sv-chapter-loading').hide();
             $('#sv-chapter-notfound').show();
             
-            if (data.TitleTags && data.TitleTags.length > 0) {
+            if (titleTags.length > 0) {
                 showTab('title');
-                displayTitleTags(data.TitleTags);
+                displayTitleTags(titleTags);
             }
             return;
         }
@@ -878,16 +892,9 @@
         
         $('#sv-chapter-loading').hide();
         $('#sv-chapter-tags').show();
-
-        // if (data.ChapterTags && data.ChapterTags.length > 0) {
-        //     if (!data.TitleTags || data.TitleTags.length === 0) {
-        //         data.TitleTags = data.ChapterTags;
-        //     }
-        // }
         
-        if (data.TitleTags && data.TitleTags.length > 0) {
-            $('#sv-tab-title-header').removeClass('hidden');
-            displayTitleTags(data.TitleTags);
+        if (titleTags.length > 0) {
+            displayTitleTags(titleTags);
         }
     }
 
@@ -939,6 +946,10 @@
         
         $(`#sv-tab-${tabName}-header`).addClass('active');
         $(`#sv-tab-${tabName}`).addClass('active');
+    }
+
+    function setTabHeader(tabId, text) {
+        $(`#sv-tab-${tabId}-header`).text(text);
     }
 
     async function searchOnTags(tagIds, tagNames) {
@@ -1257,10 +1268,6 @@
                             </div>
                             <div class="sv-tag-toolbar">
                                 <span></span>
-                                <label class="sv-checkbox-row">
-                                    <input type="checkbox" id="sv-title-assigned-only">
-                                    Assigned Only
-                                </label>
                             </div>
                             <div class="sv-loading" id="sv-title-loading" style="display: none;">
                                 <img src="${IMAGES.inprogress}" alt="Loading...">
@@ -1330,10 +1337,6 @@
         $('#sv-tab-chapter-header').on('click', () => showTab('chapter'));
         $('#sv-tab-search-header').on('click', () => showTab('search'));
         
-        $('#sv-title-assigned-only').on('change', function() {
-            toggleTagView(this.checked, $('#sv-title-tags'));
-        });
-        
         $('#sv-chapter-assigned-only').on('change', function() {
             toggleTagView(this.checked, $('#sv-chapter-tags'));
         });
@@ -1380,10 +1383,12 @@
         $('#sv-tabs').addClass('visible');
         
         if (currentPage.type === 'chapter') {
-            $('#sv-tab-title-header').removeClass('hidden');
+            $('#sv-tab-chapter-header').removeClass('hidden');
             showTab('chapter');
             loadChapterTags();
         } else {
+            $('#sv-tab-chapter-header').addClass('hidden');
+            setTabHeader('title', 'Tags');
             showTab('title');
             loadTitleTags();
         }
