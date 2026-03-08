@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "Svengali",
+    "version": "1.0",
+    "description": "Display gregariousfrog tags on mcstories.com",
+    "author": "Svengali",
+
+    "icons": {
+        "48": "icons/icon-48.png"
+    },
+
+    "permissions": ["storage"],
+
+    "host_permissions": [
+        "https://www.gregariousfrog.com/*"
+    ],
+
+    "background": {
+        "service_worker": "background.js"
+    },
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.mcstories.com/*",
+                "https://mcstories.com/*",
+                "http://www.mcstories.com/*",
+                "http://mcstories.com/*"
+            ],
+            "js": [
+                "lib/jquery.min.js",
+                "lib/jquery-ui.min.js",
+                "content/mcstories-tags.user.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "svengali@gregariousfrog.com"
+        }
+    }
+}
