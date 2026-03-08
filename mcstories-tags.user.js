@@ -443,6 +443,7 @@
                 ...params,
                 callback: 'jsonp'
             })}`;
+            console.log("fetchAPI", url);
             
             GM_xmlhttpRequest({
                 method: 'GET',
@@ -469,7 +470,10 @@
 
     function loadOptions() {
         const saved = GM_getValue('options', '');
-        if (!saved) return;
+        if (!saved) {
+            console.log("no saved options");
+            return;
+        }
         
         saved.split(';').forEach(pair => {
             const [key, value] = pair.split('=');
@@ -477,9 +481,11 @@
                 options[key] = value.toLowerCase() === 'true';
             }
         });
+        console.log("loadOptions:", options);
     }
 
     function saveOptions() {
+        console.log("saveOptions:", options);
         const parts = [];
         for (const key in options) {
             parts.push(`${key}=${options[key]}`);
@@ -824,6 +830,12 @@
         
         $('#sv-chapter-loading').hide();
         $('#sv-chapter-tags').show();
+
+        // if (data.ChapterTags && data.ChapterTags.length > 0) {
+        //     if (!data.TitleTags || data.TitleTags.length === 0) {
+        //         data.TitleTags = data.ChapterTags;
+        //     }
+        // }
         
         if (data.TitleTags && data.TitleTags.length > 0) {
             $('#sv-tab-title-header').removeClass('hidden');
@@ -862,6 +874,7 @@
                 titleurl: currentPage.titleUrl,
                 chapterurl: currentPage.chapterUrl
             });
+            console.log("chapter data", data);
             
             chapterData = data;
             displayChapterTags(data);
@@ -1186,8 +1199,8 @@
                     </div>
                     <div id="sv-tabs">
                         <div id="sv-tab-headers">
-                            <div id="sv-tab-title-header" class="sv-tab-header hidden">Title</div>
-                            <div id="sv-tab-chapter-header" class="sv-tab-header">Chapter</div>
+                            <div id="sv-tab-title-header" class="sv-tab-header hidden">Title tags</div>
+                            <div id="sv-tab-chapter-header" class="sv-tab-header">Chapter tags</div>
                             <div id="sv-tab-search-header" class="sv-tab-header hidden">Search</div>
                         </div>
                         <div id="sv-tab-title" class="sv-tab-content">
@@ -1293,6 +1306,7 @@
         
         try {
             const tagData = await loadTagHierarchy();
+            console.log(tagData);
             createMasterTags(tagData);
             
             $('#sv-title-tags').html(cloneMasterTags());
