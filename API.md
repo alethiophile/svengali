@@ -120,7 +120,10 @@ GetTitleTags.php?titlename=Accident%20Waiting%20to%20Happen&titleurl=AccidentWai
 
 ### GetChapterTags.php
 
-Retrieves tags for a specific chapter within a story.
+Retrieves tags for a specific chapter within a story. If and only if the story
+has multiple chapters, the "TitleTags" return element will include all tags on
+the story. (If the story has only one chapter, then chapter tags and title tags
+are equivalent.)
 
 **URL:** `/GetChapterTags.php`
 

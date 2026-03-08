@@ -456,6 +456,11 @@
         }
     `);
 
+    // This function should work both as a Tampermonkey script (using
+    // the GM_xmlhttpRequest API) and in a Manifest v3
+    // webextension. For use in Mv3, it sends messages to a background
+    // script which calls fetch() appropriately (since Mv3 content
+    // scripts are bound by same-origin requirements).
     function fetchAPI(endpoint, params) {
         const url = `${API_BASE}/${endpoint}?${new URLSearchParams({
             ...params,
