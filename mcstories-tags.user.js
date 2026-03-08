@@ -22,6 +22,25 @@
 (function() {
     'use strict';
 
+    // WebExtension compatibility layer
+    if (typeof GM_addStyle === 'undefined') {
+        window.GM_addStyle = function(css) {
+            const style = document.createElement('style');
+            style.textContent = css;
+            document.head.appendChild(style);
+        };
+        window.GM_getValue = function(key, defaultValue) {
+            const val = localStorage.getItem('svengali_' + key);
+            return val !== null ? val : defaultValue;
+        };
+        window.GM_setValue = function(key, value) {
+            localStorage.setItem('svengali_' + key, value);
+        };
+        window.GM_deleteValue = function(key) {
+            localStorage.removeItem('svengali_' + key);
+        };
+    }
+
     const API_BASE = 'https://www.gregariousfrog.com/svengali/servers';
     const TAG_CACHE_TTL = 24 * 60 * 60 * 1000;
     const PANEL_WIDTH = 300;
@@ -438,34 +457,48 @@
     `);
 
     function fetchAPI(endpoint, params) {
-        return new Promise((resolve, reject) => {
-            const url = `${API_BASE}/${endpoint}?${new URLSearchParams({
-                ...params,
-                callback: 'jsonp'
-            })}`;
-            console.log("fetchAPI", url);
-            
-            GM_xmlhttpRequest({
-                method: 'GET',
-                url: url,
+        const url = `${API_BASE}/${endpoint}?${new URLSearchParams({
+            ...params,
+            callback: 'jsonp'
+        })}`;
+        console.log("fetchAPI", url);
+
+        if (typeof GM_xmlhttpRequest !== 'undefined') {
+            return new Promise((resolve, reject) => {
+                GM_xmlhttpRequest({
+                    method: 'GET',
+                    url: url,
+                    headers: {
+                        'Accept': 'text/javascript, application/javascript, */*; q=0.01',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    onload: (response) => {
+                        try {
+                            const match = response.responseText.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
+                            const data = match ? JSON.parse(match[1]) : JSON.parse(response.responseText);
+                            resolve(data);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    },
+                    onerror: (error) => {
+                        reject(error);
+                    }
+                });
+            });
+        } else {
+            return fetch(url, {
                 headers: {
                     'Accept': 'text/javascript, application/javascript, */*; q=0.01',
                     'X-Requested-With': 'XMLHttpRequest'
-                },
-                onload: (response) => {
-                    try {
-                        const match = response.responseText.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
-                        const data = match ? JSON.parse(match[1]) : JSON.parse(response.responseText);
-                        resolve(data);
-                    } catch (e) {
-                        reject(e);
-                    }
-                },
-                onerror: (error) => {
-                    reject(error);
                 }
+            })
+            .then(response => response.text())
+            .then(text => {
+                const match = text.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
+                return match ? JSON.parse(match[1]) : JSON.parse(text);
             });
-        });
+        }
     }
 
     function loadOptions() {
