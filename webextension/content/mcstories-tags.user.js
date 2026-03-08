@@ -966,6 +966,34 @@
         $('#sv-search-results').show();
     }
 
+    async function fetchClassesForTitles(titleIds) {
+        const CHUNK_SIZE = 50;
+        const classes = {};
+        
+        const chunks = [];
+        for (let i = 0; i < titleIds.length; i += CHUNK_SIZE) {
+            chunks.push(titleIds.slice(i, i + CHUNK_SIZE));
+        }
+        
+        await Promise.all(chunks.map(async (chunk) => {
+            try {
+                const classData = await fetchAPI('ClassesForTitles.php', {
+                    ids: chunk.join(',')
+                });
+                if (classData.Classes) {
+                    classData.Classes.forEach(item => {
+                        const [url, cls] = item.split('%%');
+                        classes[url] = cls;
+                    });
+                }
+            } catch (e) {
+                console.error('Failed to load title classes for chunk:', e);
+            }
+        }));
+        
+        return classes;
+    }
+
     async function displaySearchResults(titles, showPercent) {
         const $results = $('#sv-search-results');
         $results.empty();
@@ -1023,21 +1051,13 @@
         });
         
         $results.append(table);
-        
+
+        // TODO: unclear if this is actually needed; it may be
+        // redundant with the class data already in the search results
         if (titleIds.length > 0) {
-            try {
-                const classData = await fetchAPI('ClassesForTitles.php', {
-                    ids: titleIds.join(',')
-                });
-                
-                if (classData.Classes) {
-                    classData.Classes.forEach(item => {
-                        const [url, cls] = item.split('%%');
-                        $(`span[url="${url}"]`).addClass(cls);
-                    });
-                }
-            } catch (e) {
-                console.error('Failed to load title classes:', e);
+            const classes = await fetchClassesForTitles(titleIds);
+            for (const [url, cls] of Object.entries(classes)) {
+                $(`a[url="${url}"]`).addClass(cls);
             }
         }
     }
