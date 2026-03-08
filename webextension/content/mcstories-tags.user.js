@@ -957,7 +957,8 @@
             console.error('Search failed:', e);
             $('#sv-search-results').html('<p style="padding: 10px;">Search failed. Please try again.</p>');
         }
-        
+
+	$('#sv-tab-search-header').removeClass('hidden');
         $('#sv-search-loading').hide();
         $('#sv-search-results').show();
     }
