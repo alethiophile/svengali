@@ -1,4 +1,5 @@
 * Todo
 
  - [X] Fix 414 errors on the ClassesForTitles API call
+ - [ ] figure out if we need to call ClassesForTitles at all
  - [ ] fix styles leaking in from parent stylesheet

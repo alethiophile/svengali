@@ -315,11 +315,11 @@
             text-decoration: underline;
         }
         
-        #sv-search-results a.fd { color: DarkGreen; }
-        #sv-search-results a.md { color: GoldenRod; }
-        #sv-search-results a.ff { color: DarkRed; }
-        #sv-search-results a.mm { color: DarkCyan; }
-        #sv-search-results a.mg { color: DarkMagenta; }
+        #sv-search-results a.sv-fd { color: DarkGreen; }
+        #sv-search-results a.sv-md { color: GoldenRod; }
+        #sv-search-results a.sv-ff { color: DarkRed; }
+        #sv-search-results a.sv-mm { color: DarkCyan; }
+        #sv-search-results a.sv-mg { color: DarkMagenta; }
         
         #sv-attitude-menu {
             position: fixed;
@@ -1037,7 +1037,7 @@
             const nameLink = $('<a>')
                 .attr('href', `/${titleUrl}/`)
                 .attr('url', titleUrl)
-                .addClass(titleClass)
+                .addClass(titleClass ? `sv-${titleClass}` : '')
                 .text(displayTitle);
             
             nameCell.append(nameLink);
@@ -1057,7 +1057,7 @@
         if (titleIds.length > 0) {
             const classes = await fetchClassesForTitles(titleIds);
             for (const [url, cls] of Object.entries(classes)) {
-                $(`a[url="${url}"]`).addClass(cls);
+                $(`a[url="${url}"]`).addClass(`sv-${cls}`);
             }
         }
     }
