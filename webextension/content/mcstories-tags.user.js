@@ -503,64 +503,43 @@
         #sv-link-tooltip .sv-tooltip-tags li.squick { background-image: url('${IMAGES.bulletBlack}'); }
     `);
 
-    // This function should work both as a Tampermonkey script (using
-    // the GM_xmlhttpRequest API) and in a Manifest v3
-    // webextension. For use in Mv3, it sends messages to a background
-    // script which calls fetch() appropriately (since Mv3 content
-    // scripts are bound by same-origin requirements).
-    function fetchAPI(endpoint, params) {
-        const url = `${API_BASE}/${endpoint}?${new URLSearchParams({
-            ...params,
-            callback: 'jsonp'
-        })}`;
-        console.log("fetchAPI", url);
-
-        if (typeof GM_xmlhttpRequest !== 'undefined') {
-            return new Promise((resolve, reject) => {
+    function fetchCrossOrigin(url) {
+        return new Promise((resolve, reject) => {
+            if (typeof GM_xmlhttpRequest !== 'undefined') {
                 GM_xmlhttpRequest({
                     method: 'GET',
                     url: url,
-                    headers: {
-                        'Accept': 'text/javascript, application/javascript, */*; q=0.01',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    onload: (response) => {
-                        try {
-                            const match = response.responseText.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
-                            const data = match ? JSON.parse(match[1]) : JSON.parse(response.responseText);
-                            resolve(data);
-                        } catch (e) {
-                            reject(e);
-                        }
-                    },
-                    onerror: (error) => {
-                        reject(error);
-                    }
+                    onload: (response) => resolve(response.responseText),
+                    onerror: (error) => reject(error)
                 });
-            });
-        } else if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
-            return new Promise((resolve, reject) => {
+            } else if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
                 chrome.runtime.sendMessage({ type: 'sv-fetch', url: url }, response => {
                     if (chrome.runtime.lastError) {
                         reject(new Error(chrome.runtime.lastError.message));
                     } else if (response && response.error) {
                         reject(new Error(response.error));
                     } else if (response && response.text) {
-                        try {
-                            const match = response.text.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
-                            const data = match ? JSON.parse(match[1]) : JSON.parse(response.text);
-                            resolve(data);
-                        } catch (e) {
-                            reject(e);
-                        }
+                        resolve(response.text);
                     } else {
                         reject(new Error('No response from background script'));
                     }
                 });
-            });
-        } else {
-            throw new Error('No cross-origin request method available');
-        }
+            } else {
+                throw new Error('No cross-origin request method available');
+            }
+        });
+    }
+
+    async function fetchAPI(endpoint, params) {
+        const url = `${API_BASE}/${endpoint}?${new URLSearchParams({
+            ...params,
+            callback: 'jsonp'
+        })}`;
+        console.log("fetchAPI", url);
+
+        const text = await fetchCrossOrigin(url);
+        const match = text.match(/^[a-zA-Z0-9_]+\((.*)\)$/s);
+        return match ? JSON.parse(match[1]) : JSON.parse(text);
     }
 
     function loadOptions() {
@@ -1012,36 +991,8 @@
 
     async function fetchStoryMetadata(titleUrl) {
         const url = `https://mcstories.com/${titleUrl}/`;
-        
-        return new Promise((resolve, reject) => {
-            if (typeof GM_xmlhttpRequest !== 'undefined') {
-                GM_xmlhttpRequest({
-                    method: 'GET',
-                    url: url,
-                    onload: (response) => {
-                        try {
-                            const metadata = parseStoryMetadata(response.responseText);
-                            resolve(metadata);
-                        } catch (e) {
-                            reject(e);
-                        }
-                    },
-                    onerror: (error) => reject(error)
-                });
-            } else {
-                fetch(url)
-                    .then(r => r.text())
-                    .then(html => {
-                        try {
-                            const metadata = parseStoryMetadata(html);
-                            resolve(metadata);
-                        } catch (e) {
-                            reject(e);
-                        }
-                    })
-                    .catch(reject);
-            }
-        });
+        const html = await fetchCrossOrigin(url);
+        return parseStoryMetadata(html);
     }
 
     async function fetchTitleTagsForTooltip(titleUrl) {
