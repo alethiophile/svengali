@@ -80,6 +80,11 @@
     let currentPage = null;
     let titleData = null;
     let chapterData = null;
+    let tagOrderMap = new Map();
+    let titleTagCache = new Map();
+    let tooltipTimer = null;
+    let tooltipHideTimer = null;
+    let currentTooltipLink = null;
 
     addStyle(`
         * {
@@ -448,6 +453,54 @@
             background: #000;
             opacity: 0.3;
         }
+        
+        #sv-link-tooltip {
+            position: fixed;
+            display: none;
+            max-width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+            background: #fff;
+            border: 1px solid #4297d7;
+            padding: 5px;
+            z-index: 9999997;
+            font-family: Verdana, helvetica, arial, sans-serif;
+            font-size: 8pt;
+            text-align: left;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        #sv-link-tooltip .sv-gauge {
+            padding: 2px 0;
+        }
+        
+        #sv-link-tooltip .sv-gauge table {
+            height: 10px;
+            border: 1px solid #4297d7;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        #sv-link-tooltip .sv-tooltip-tags {
+            list-style: none;
+            margin: 3px 0 0 0;
+            padding: 0;
+        }
+        
+        #sv-link-tooltip .sv-tooltip-tags li {
+            padding: 1px 0 1px 12px;
+            background-repeat: no-repeat;
+            background-position: 0 2px;
+            background-size: 8px 8px;
+            white-space: nowrap;
+        }
+        
+        #sv-link-tooltip .sv-tooltip-tags li.pro { background-image: url('${IMAGES.bulletGreen}'); }
+        #sv-link-tooltip .sv-tooltip-tags li.curious { background-image: url('${IMAGES.bulletYellow}'); }
+        #sv-link-tooltip .sv-tooltip-tags li.neutral { background-image: url('${IMAGES.bulletBlue}'); }
+        #sv-link-tooltip .sv-tooltip-tags li.anti { background-image: url('${IMAGES.bulletRed}'); }
+        #sv-link-tooltip .sv-tooltip-tags li.squick { background-image: url('${IMAGES.bulletBlack}'); }
     `);
 
     // This function should work both as a Tampermonkey script (using
@@ -772,6 +825,198 @@
             const counts = countAttitudes($('#sv-title-tags'));
             preferenceGauge($('#sv-title-gauge table'), counts.pos, counts.cur, counts.neu, counts.neg, counts.sqk);
         }
+    }
+
+    function buildTagOrderMap(data, order) {
+        if (!order) order = 0;
+        if (data.id) {
+            tagOrderMap.set(String(data.id), order);
+            order++;
+        }
+        if (data.children && data.children.tag) {
+            data.children.tag.forEach(child => {
+                order = buildTagOrderMap(child, order);
+            });
+        }
+        return order;
+    }
+
+    function getTagInfo(tagId) {
+        const $span = masterTags.find(`span[tagid="${tagId}"]`);
+        if (!$span.length) return null;
+        const $li = $span.parent('li');
+        return {
+            name: $span.text(),
+            attitude: $span.attr('attitude') || 'n',
+            css: getAttitudeCSS(tagId, true)
+        };
+    }
+
+    function buildTooltipContent(tagIds) {
+        if (!tagIds || tagIds.length === 0) {
+            return '<div style="padding: 5px; color: #666;">No tags assigned</div>';
+        }
+        
+        let pos = 0, cur = 0, neu = 0, neg = 0, sqk = 0;
+        const tags = [];
+        
+        tagIds.forEach(tagId => {
+            const info = getTagInfo(tagId);
+            if (info) {
+                tags.push({ id: tagId, ...info, order: tagOrderMap.get(String(tagId)) || 999999 });
+                if (info.css === 'pro') pos++;
+                else if (info.css === 'curious') cur++;
+                else if (info.css === 'neutral') neu++;
+                else if (info.css === 'anti') neg++;
+                else if (info.css === 'squick') sqk++;
+            }
+        });
+        
+        tags.sort((a, b) => a.order - b.order);
+        
+        let gaugeHtml = '';
+        {
+            let showNeutral = options.showNeutralInGauge;
+            let total = pos + cur + (showNeutral ? neu : 0) + neg + sqk;
+            if (total === 0) { neu = 1; total = 1; showNeutral = true; }
+            
+            gaugeHtml = '<div class="sv-gauge"><table><tr>' +
+                (pos > 0 ? `<td style="width: ${pos * 100 / total}%; background-color: #8BCC8A"></td>` : '') +
+                (cur > 0 ? `<td style="width: ${cur * 100 / total}%; background-color: #F2D04A"></td>` : '') +
+                (showNeutral && neu > 0 ? `<td style="width: ${neu * 100 / total}%; background-color: #67C0F4"></td>` : '') +
+                (neg > 0 ? `<td style="width: ${neg * 100 / total}%; background-color: #F46C67"></td>` : '') +
+                (sqk > 0 ? `<td style="width: ${sqk * 100 / total}%; background-color: black"></td>` : '') +
+                '</tr></table></div>';
+        }
+        
+        const tagsHtml = tags.map(t => 
+            `<li class="${t.css}">${t.name}</li>`
+        ).join('');
+        
+        return gaugeHtml + `<ul class="sv-tooltip-tags">${tagsHtml}</ul>`;
+    }
+
+    function positionTooltip($link) {
+        const $tooltip = $('#sv-link-tooltip');
+        const linkRect = $link[0].getBoundingClientRect();
+        const tooltipWidth = $tooltip.outerWidth();
+        const tooltipHeight = $tooltip.outerHeight();
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        
+        let left = linkRect.left;
+        let top = linkRect.bottom + 5;
+        
+        if (left + tooltipWidth > viewportWidth - 10) {
+            left = viewportWidth - tooltipWidth - 10;
+        }
+        if (left < 10) left = 10;
+        
+        if (top + tooltipHeight > viewportHeight - 10) {
+            top = linkRect.top - tooltipHeight - 5;
+            if (top < 10) top = 10;
+        }
+        
+        $tooltip.css({ left: left + 'px', top: top + 'px' });
+    }
+
+    function showLinkTooltip($link, tagIds) {
+        const $tooltip = $('#sv-link-tooltip');
+        $tooltip.html(buildTooltipContent(tagIds));
+        positionTooltip($link);
+        $tooltip.show();
+    }
+
+    function hideLinkTooltip() {
+        $('#sv-link-tooltip').hide();
+        currentTooltipLink = null;
+    }
+
+    async function fetchTitleTagsForTooltip(titleUrl) {
+        const cached = titleTagCache.get(titleUrl);
+        if (cached && (Date.now() - cached.timestamp) < TAG_CACHE_TTL) {
+            return cached.tagIds;
+        }
+        
+        try {
+            const data = await fetchAPI('GetTitleTags.php', {
+                titleurl: titleUrl
+            });
+            const tagIds = data.TitleTags || [];
+            titleTagCache.set(titleUrl, { tagIds, timestamp: Date.now() });
+            return tagIds;
+        } catch (e) {
+            console.error('Failed to fetch title tags for tooltip:', e);
+            return null;
+        }
+    }
+
+    function isStoryLink(href) {
+        if (!href) return false;
+        try {
+            const resolved = new URL(href, window.location.origin);
+            const match = resolved.pathname.match(/^\/([^/]+)(?:\/(?:index\.html?)?)?$/);
+            return match ? match[1] : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function setupLinkTooltips() {
+        const $tooltip = $('<div id="sv-link-tooltip"></div>');
+        $('body').append($tooltip);
+        
+        $tooltip.on('mouseenter', () => {
+            if (tooltipHideTimer) {
+                clearTimeout(tooltipHideTimer);
+                tooltipHideTimer = null;
+            }
+        }).on('mouseleave', () => {
+            hideLinkTooltip();
+        });
+        
+        $(document).on('mouseenter', 'a[href]', function(e) {
+            const $link = $(this);
+            const href = $link.attr('href');
+            const titleUrl = isStoryLink(href);
+            
+            if (!titleUrl) return;
+            if (currentPage && currentPage.titleUrl === titleUrl) return;
+            
+            if (tooltipTimer) clearTimeout(tooltipTimer);
+            if (tooltipHideTimer) {
+                clearTimeout(tooltipHideTimer);
+                tooltipHideTimer = null;
+            }
+            
+            currentTooltipLink = $link;
+            
+            tooltipTimer = setTimeout(async () => {
+                if (currentTooltipLink !== $link) return;
+                
+                const tagIds = await fetchTitleTagsForTooltip(titleUrl);
+                if (tagIds && currentTooltipLink === $link) {
+                    showLinkTooltip($link, tagIds);
+                }
+            }, 300);
+        });
+        
+        $(document).on('mouseleave', 'a[href]', function(e) {
+            const $link = $(this);
+            const href = $link.attr('href');
+            if (!isStoryLink(href)) return;
+            
+            if (tooltipTimer) {
+                clearTimeout(tooltipTimer);
+                tooltipTimer = null;
+            }
+            
+            tooltipHideTimer = setTimeout(() => {
+                if (!$tooltip.is(':hover')) {
+                    hideLinkTooltip();
+                }
+            }, 100);
+        });
     }
 
     function revealTag($span) {
@@ -1406,6 +1651,8 @@
             const tagData = await loadTagHierarchy();
             console.log(tagData);
             createMasterTags(tagData);
+            buildTagOrderMap(tagData);
+            setupLinkTooltips();
             
             $('#sv-title-tags').html(cloneMasterTags());
             $('#sv-chapter-tags').html(cloneMasterTags());
