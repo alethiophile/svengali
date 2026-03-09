@@ -457,7 +457,7 @@
         #sv-link-tooltip {
             position: fixed;
             display: none;
-            max-width: 300px;
+            max-width: 400px;
             max-height: 400px;
             overflow-y: auto;
             scrollbar-gutter: stable;
@@ -841,6 +841,24 @@
         return order;
     }
 
+    function getTagParentPath(tagId) {
+        const $span = masterTags.find(`span[tagid="${tagId}"]`);
+        if (!$span.length) return [];
+        
+        const parents = [];
+        let $current = $span.parent('li').parent('ul').parent('li');
+        
+        while ($current.length) {
+            const $parentSpan = $current.children('span').first();
+            if ($parentSpan.length && $parentSpan.attr('tagid')) {
+                parents.unshift($parentSpan.text());
+            }
+            $current = $current.parent('ul').parent('li');
+        }
+        
+        return parents;
+    }
+
     function getTagInfo(tagId) {
         const $span = masterTags.find(`span[tagid="${tagId}"]`);
         if (!$span.length) return null;
@@ -848,7 +866,8 @@
         return {
             name: $span.text(),
             attitude: $span.attr('attitude') || 'n',
-            css: getAttitudeCSS(tagId, true)
+            css: getAttitudeCSS(tagId, true),
+            parentPath: getTagParentPath(tagId)
         };
     }
 
@@ -889,9 +908,12 @@
                 '</tr></table></div>';
         }
         
-        const tagsHtml = tags.map(t => 
-            `<li class="${t.css}">${t.name}</li>`
-        ).join('');
+        const tagsHtml = tags.map(t => {
+            const pathPrefix = t.parentPath.length 
+                ? `<small style="color: #888;">${t.parentPath.join(' → ')} → </small>` 
+                : '';
+            return `<li class="${t.css}">${pathPrefix}${t.name}</li>`;
+        }).join('');
         
         return gaugeHtml + `<ul class="sv-tooltip-tags">${tagsHtml}</ul>`;
     }
