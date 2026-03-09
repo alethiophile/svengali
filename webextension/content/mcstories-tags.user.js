@@ -871,9 +871,21 @@
         };
     }
 
-    function buildTooltipContent(tagIds) {
+    function buildTooltipContent(tagIds, chapters, words) {
+        let headerHtml = '';
+        if (chapters > 0 || words > 0) {
+            const parts = [];
+            if (chapters > 0) {
+                parts.push(chapters === 1 ? '1 chapter' : `${chapters} chapters`);
+            }
+            if (words > 0) {
+                parts.push(formatWordCount(words) + ' words');
+            }
+            headerHtml = `<div style="text-align: center; padding: 3px 0; border-bottom: 1px solid #ddd; margin-bottom: 3px; font-weight: bold;">${parts.join(' | ')}</div>`;
+        }
+        
         if (!tagIds || tagIds.length === 0) {
-            return '<div style="padding: 5px; color: #666;">No tags assigned</div>';
+            return headerHtml + '<div style="padding: 5px; color: #666;">No tags assigned</div>';
         }
         
         let pos = 0, cur = 0, neu = 0, neg = 0, sqk = 0;
@@ -915,7 +927,7 @@
             return `<li class="${t.css}">${pathPrefix}${t.name}</li>`;
         }).join('');
         
-        return gaugeHtml + `<ul class="sv-tooltip-tags">${tagsHtml}</ul>`;
+        return headerHtml + gaugeHtml + `<ul class="sv-tooltip-tags">${tagsHtml}</ul>`;
     }
 
     function positionTooltip($link) {
@@ -942,9 +954,9 @@
         $tooltip.css({ left: left + 'px', top: top + 'px' });
     }
 
-    function showLinkTooltip($link, tagIds) {
+    function showLinkTooltip($link, data) {
         const $tooltip = $('#sv-link-tooltip');
-        $tooltip.html(buildTooltipContent(tagIds));
+        $tooltip.html(buildTooltipContent(data.tagIds, data.chapters, data.words));
         positionTooltip($link);
         $tooltip.show();
     }
@@ -954,21 +966,108 @@
         currentTooltipLink = null;
     }
 
+    function formatWordCount(words) {
+        if (words >= 1000) {
+            return Math.round(words / 1000) + 'K';
+        }
+        return words.toString();
+    }
+
+    function parseStoryMetadata(html) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        
+        const table = doc.querySelector('table.index#index');
+        if (table) {
+            const rows = table.querySelectorAll('tr');
+            let chapters = 0;
+            let totalWords = 0;
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 2) {
+                    const wordText = cells[1].textContent.trim();
+                    const wordMatch = wordText.match(/(\d[\d,]*)\s*words?/i);
+                    if (wordMatch) {
+                        chapters++;
+                        totalWords += parseInt(wordMatch[1].replace(/,/g, ''), 10);
+                    }
+                }
+            });
+            
+            return { chapters, words: totalWords };
+        }
+        
+        const chapterDiv = doc.querySelector('div.chapter');
+        if (chapterDiv) {
+            const text = chapterDiv.textContent;
+            const wordMatch = text.match(/\((\d[\d,]*)\s*words?\)/i);
+            if (wordMatch) {
+                return { chapters: 1, words: parseInt(wordMatch[1].replace(/,/g, ''), 10) };
+            }
+        }
+        
+        return { chapters: 0, words: 0 };
+    }
+
+    async function fetchStoryMetadata(titleUrl) {
+        const url = `https://mcstories.com/${titleUrl}/`;
+        
+        return new Promise((resolve, reject) => {
+            if (typeof GM_xmlhttpRequest !== 'undefined') {
+                GM_xmlhttpRequest({
+                    method: 'GET',
+                    url: url,
+                    onload: (response) => {
+                        try {
+                            const metadata = parseStoryMetadata(response.responseText);
+                            resolve(metadata);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    },
+                    onerror: (error) => reject(error)
+                });
+            } else {
+                fetch(url)
+                    .then(r => r.text())
+                    .then(html => {
+                        try {
+                            const metadata = parseStoryMetadata(html);
+                            resolve(metadata);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    })
+                    .catch(reject);
+            }
+        });
+    }
+
     async function fetchTitleTagsForTooltip(titleUrl) {
         const cached = titleTagCache.get(titleUrl);
         if (cached && (Date.now() - cached.timestamp) < TAG_CACHE_TTL) {
-            return cached.tagIds;
+            return { tagIds: cached.tagIds, chapters: cached.chapters, words: cached.words };
         }
         
         try {
-            const data = await fetchAPI('GetTitleTags.php', {
-                titleurl: titleUrl
-            });
-            const tagIds = data.TitleTags || [];
-            titleTagCache.set(titleUrl, { tagIds, timestamp: Date.now() });
-            return tagIds;
+            const [tagData, metadata] = await Promise.all([
+                fetchAPI('GetTitleTags.php', { titleurl: titleUrl }),
+                fetchStoryMetadata(titleUrl)
+            ]);
+            
+            const tagIds = tagData.TitleTags || [];
+            const result = {
+                tagIds: tagIds,
+                chapters: metadata.chapters,
+                words: metadata.words,
+                timestamp: Date.now()
+            };
+            
+            titleTagCache.set(titleUrl, result);
+            return result;
         } catch (e) {
-            console.error('Failed to fetch title tags for tooltip:', e);
+            console.error('Failed to fetch title data for tooltip:', e);
             return null;
         }
     }
@@ -1016,9 +1115,9 @@
             tooltipTimer = setTimeout(async () => {
                 if (currentTooltipLink !== $link) return;
                 
-                const tagIds = await fetchTitleTagsForTooltip(titleUrl);
-                if (tagIds && currentTooltipLink === $link) {
-                    showLinkTooltip($link, tagIds);
+                const data = await fetchTitleTagsForTooltip(titleUrl);
+                if (data && currentTooltipLink === $link) {
+                    showLinkTooltip($link, data);
                 }
             }, 300);
         });
