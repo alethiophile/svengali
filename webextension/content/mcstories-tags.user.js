@@ -850,8 +850,13 @@
         };
     }
 
-    function buildTooltipContent(tagIds, chapters, words) {
+    function buildTooltipContent(tagIds, chapters, words, fullTitle) {
         let headerHtml = '';
+        
+        if (fullTitle) {
+            headerHtml = `<div style="font-weight: bold; padding: 3px 0; border-bottom: 1px solid #ddd; margin-bottom: 3px;">${fullTitle}</div>`;
+        }
+        
         if (chapters > 0 || words > 0) {
             const parts = [];
             if (chapters > 0) {
@@ -860,7 +865,7 @@
             if (words > 0) {
                 parts.push(formatWordCount(words) + ' words');
             }
-            headerHtml = `<div style="text-align: center; padding: 3px 0; border-bottom: 1px solid #ddd; margin-bottom: 3px; font-weight: bold;">${parts.join(' | ')}</div>`;
+            headerHtml += `<div style="text-align: center; padding: 3px 0; border-bottom: 1px solid #ddd; margin-bottom: 3px; font-weight: bold;">${parts.join(' | ')}</div>`;
         }
         
         if (!tagIds || tagIds.length === 0) {
@@ -933,9 +938,9 @@
         $tooltip.css({ left: left + 'px', top: top + 'px' });
     }
 
-    function showLinkTooltip($link, data) {
+    function showLinkTooltip($link, data, fullTitle) {
         const $tooltip = $('#sv-link-tooltip');
-        $tooltip.html(buildTooltipContent(data.tagIds, data.chapters, data.words));
+        $tooltip.html(buildTooltipContent(data.tagIds, data.chapters, data.words, fullTitle));
         positionTooltip($link);
         $tooltip.show();
     }
@@ -1053,7 +1058,7 @@
             const titleUrl = isStoryLink(href);
             
             if (!titleUrl) return;
-            if (currentPage && currentPage.titleUrl === titleUrl) return;
+            // if (currentPage && currentPage.titleUrl === titleUrl) return;
             
             if (tooltipTimer) clearTimeout(tooltipTimer);
             if (tooltipHideTimer) {
@@ -1062,13 +1067,14 @@
             }
             
             currentTooltipLink = $link;
+            const fullTitle = $link.attr('data-full-title') || null;
             
             tooltipTimer = setTimeout(async () => {
                 if (currentTooltipLink !== $link) return;
                 
                 const data = await fetchTitleTagsForTooltip(titleUrl);
                 if (data && currentTooltipLink === $link) {
-                    showLinkTooltip($link, data);
+                    showLinkTooltip($link, data, fullTitle);
                 }
             }, 300);
         });
@@ -1357,21 +1363,23 @@
             
             titleIds.push(titleUrl);
             
-            const displayTitle = titleName.length > 40 
+            const isTruncated = titleName.length > 40;
+            const displayTitle = isTruncated 
                 ? titleName.substring(0, 40).trim() + '…' 
                 : titleName;
             
             const row = $('<tr>');
-            const nameCell = $('<td>').attr('title', titleName);
+            const nameCell = $('<td>');
 
-            // we prefix the title classes with sv-, so that they
-            // don't share names and hence styles with the parent page
-            // classes
             const nameLink = $('<a>')
                 .attr('href', `/${titleUrl}/`)
                 .attr('url', titleUrl)
                 .addClass(titleClass ? `sv-${titleClass}` : '')
                 .text(displayTitle);
+            
+            if (isTruncated) {
+                nameLink.attr('data-full-title', titleName);
+            }
             
             nameCell.append(nameLink);
             row.append(nameCell);
