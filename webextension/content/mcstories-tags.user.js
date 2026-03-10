@@ -1270,6 +1270,13 @@
         $(`#sv-tab-${tabId}-header`).text(text);
     }
 
+    function getTagNamesFromIds(tagIds) {
+        return tagIds.map(id => {
+            const $span = masterTags.find(`span[tagid="${id}"]`);
+            return $span.length ? $span.text() : `Tag ${id}`;
+        }).join(', ');
+    }
+
     async function searchOnTags(tagIds, tagNames) {
         showTab('search');
         $('#sv-search-criteria').html(
@@ -1287,17 +1294,19 @@
             
             displaySearchResults(data.Titles || [], true);
             
-            sessionStorage.setItem('svSearchState', JSON.stringify({
+            const state = {
                 tagIds: tagIds,
                 tagNames: tagNames,
                 results: data.Titles || []
-            }));
+            };
+            sessionStorage.setItem('svSearchState', JSON.stringify(state));
+            history.replaceState(null, '', `#search=${tagIds.join(',')}`);
         } catch (e) {
             console.error('Search failed:', e);
             $('#sv-search-results').html('<p style="padding: 10px;">Search failed. Please try again.</p>');
         }
 
-	$('#sv-tab-search-header').removeClass('hidden');
+        $('#sv-tab-search-header').removeClass('hidden');
         $('#sv-search-loading').hide();
         $('#sv-search-results').show();
     }
@@ -1692,22 +1701,32 @@
 
     function restoreSearchState() {
         const saved = sessionStorage.getItem('svSearchState');
-        if (!saved) return false;
-        
-        try {
-            const state = JSON.parse(saved);
-            if (state.tagIds && state.results) {
-                $('#sv-tab-search-header').removeClass('hidden');
-                showTab('search');
-                $('#sv-search-criteria').html(
-                    `<span class="flatlink" title="${state.tagNames}">Tag Search</span>`
-                );
-                displaySearchResults(state.results, true);
-                return true;
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                if (state.tagIds && state.results) {
+                    history.replaceState(null, '', `#search=${state.tagIds.join(',')}`);
+                    $('#sv-tab-search-header').removeClass('hidden');
+                    showTab('search');
+                    $('#sv-search-criteria').html(
+                        `<span class="flatlink" title="${state.tagNames}">Tag Search</span>`
+                    );
+                    displaySearchResults(state.results, true);
+                    return true;
+                }
+            } catch (e) {
+                sessionStorage.removeItem('svSearchState');
             }
-        } catch (e) {
-            sessionStorage.removeItem('svSearchState');
         }
+        
+        const match = location.hash.match(/^#search=([\d,]+)$/);
+        if (match) {
+            const tagIds = match[1].split(',').map(Number);
+            const tagNames = getTagNamesFromIds(tagIds);
+            searchOnTags(tagIds, tagNames);
+            return true;
+        }
+        
         return false;
     }
 
