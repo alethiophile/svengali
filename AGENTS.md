@@ -4,7 +4,10 @@ This document provides essential information for AI coding agents working in thi
 
 ## Project Overview
 
-Svengali is a set of tools that fetches and manages tags for stories from a local MCStories mirror using the gregariousfrog.com API. It's a single-file utility script with no test suite.
+Svengali is a set of tools that fetches and manages tags for stories from a
+local MCStories mirror using the gregariousfrog.com API. It includes a
+single-file Python script and a browser user-script, which can be used either
+from a webextension or from Tampermonkey.
 
 ## Build/Run Commands
 
@@ -25,10 +28,12 @@ if not verbose:
 
 ```
 svengali/
-├── svengali.py          # Main CLI script (single file)
-├── mirror-tree          # Example mirror directory listing
-├── old/                 # Legacy webextension code (deprecated)
-│   └── webextension/
+├── svengali.py          # Python CLI script (single file)
+├── webextension         # webextension framework directory
+│   └── content
+│       └── mcstories-tags.user.js   # main browser extension script
+├── mirror-tree         # Example mirror directory listing
+├── API.md              # gregariousfrog API documentation (reverse-engineered)
 └── AGENTS.md           # This file
 ```
 
