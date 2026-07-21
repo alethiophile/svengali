@@ -289,7 +289,6 @@
         
         #sv-search-criteria {
             padding: 5px;
-            font-weight: bold;
             text-align: center;
             border-bottom: 1px solid #4297d7;
         }
@@ -1280,7 +1279,8 @@
     async function searchOnTags(tagIds, tagNames) {
         showTab('search');
         $('#sv-search-criteria').html(
-            `<span class="flatlink" title="${tagNames}">Tag Search</span>`
+            `<div style="font-size: larger; font-weight: bold;">Tag Search</div>` +
+            `<div>${tagNames}</div>`
         );
         
         $('#sv-search-results').hide();
@@ -1709,7 +1709,8 @@
                     $('#sv-tab-search-header').removeClass('hidden');
                     showTab('search');
                     $('#sv-search-criteria').html(
-                        `<span class="flatlink" title="${state.tagNames}">Tag Search</span>`
+                        `<div style="font-size: larger; font-weight: bold;">Tag Search</div>` +
+                        `<div>${state.tagNames}</div>`
                     );
                     displaySearchResults(state.results, true);
                     return true;
