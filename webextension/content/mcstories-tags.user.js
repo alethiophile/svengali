@@ -85,7 +85,7 @@
 
     let masterTags = null;
     let myAttitudes = {};
-    let options = { showNeutralInGauge: false };
+    let options = { showNeutralInGauge: false, enableLinkTooltips: true };
     let currentPage = null;
     let titleData = null;
     let chapterData = null;
@@ -1129,6 +1129,7 @@
         });
         
         $(document).on('mouseenter', 'a[href]', function(e) {
+            if (!options.enableLinkTooltips) return;
             const $link = $(this);
             const href = $link.attr('href');
             const titleUrl = isStoryLink(href);
@@ -1942,6 +1943,10 @@
                     <input type="checkbox" id="opt-show-neutral">
                     <label for="opt-show-neutral">Show Neutral Preferences in Preference Gauges</label>
                 </div>
+                <div class="sv-checkbox-row">
+                    <input type="checkbox" id="opt-link-tooltips">
+                    <label for="opt-link-tooltips">Show Story Tooltips on Link Hover</label>
+                </div>
             </div>
         `);
         
@@ -1955,8 +1960,10 @@
             buttons: {
                 'Close': function() {
                     options.showNeutralInGauge = $('#opt-show-neutral').is(':checked');
+                    options.enableLinkTooltips = $('#opt-link-tooltips').is(':checked');
                     saveOptions();
                     updatePreferenceGauges();
+                    if (!options.enableLinkTooltips) hideLinkTooltip();
                     $(this).dialog('close');
                 }
             }
@@ -1967,6 +1974,7 @@
 
     function openOptionsDialog() {
         $('#opt-show-neutral').prop('checked', options.showNeutralInGauge);
+        $('#opt-link-tooltips').prop('checked', options.enableLinkTooltips);
         $('#sv-options-dialog').dialog('open');
     }
 
