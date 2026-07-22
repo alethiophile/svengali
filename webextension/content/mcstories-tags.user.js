@@ -1104,12 +1104,23 @@
         }
     }
 
+    const NON_STORY_SLUGS = new Set(['Titles', 'Authors', 'Tags', 'ReadersPicks']);
+
+    // story links are of the form https://mcstories.com/TitleSlug/,
+    // optionally with /index.html. this should exclude author links
+    // (/Authors/authorname.html), top-level pages (/page.html), and
+    // links outside MCstories. it also excludes the few known
+    // top-level directory pages that aren't stories, listed in
+    // NON_STORY_SLUGS.
     function isStoryLink(href) {
-        if (!href) return false;
+        if (!href) return null;
         try {
-            const resolved = new URL(href, window.location.origin);
-            const match = resolved.pathname.match(/^\/([^/]+)(?:\/(?:index\.html?)?)?$/);
-            return match ? match[1] : null;
+            const resolved = new URL(href, window.location.href);
+            if (resolved.hostname !== window.location.hostname) return null;
+            const match = resolved.pathname.match(/^\/([^/]+)\/(?:index\.html?)?$/);
+            if (!match) return null;
+            if (NON_STORY_SLUGS.has(match[1])) return null;
+            return match[1];
         } catch (e) {
             return null;
         }
