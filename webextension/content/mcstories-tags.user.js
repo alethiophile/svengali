@@ -2230,6 +2230,24 @@
         createGeneralDialog();
         createTextSearchDialog();
         
+        // jQuery UI's built-in Esc handling only fires when a dialog
+        // descendant has focus. Add a document-level fallback so Esc
+        // dismisses the topmost open dialog regardless of focus.
+        $(document).on('keydown', (e) => {
+            if (e.key !== 'Escape' && e.keyCode !== 27) return;
+            const $dialogs = $('.ui-dialog:visible');
+            if (!$dialogs.length) return;
+            // close the topmost (highest z-index, or last in DOM order)
+            let $top = $dialogs.first();
+            $dialogs.each(function() {
+                const z = +$(this).css('z-index') || 0;
+                const topZ = +$top.css('z-index') || 0;
+                if (z >= topZ) $top = $(this);
+            });
+            $top.find('.ui-dialog-content').dialog('close');
+            e.preventDefault();
+        });
+        
         preferenceGaugeReset($('#sv-title-gauge table'));
         preferenceGaugeReset($('#sv-chapter-gauge table'));
         
