@@ -514,6 +514,23 @@
         #sv-link-tooltip .sv-tooltip-tags li.neutral { background-image: url('${IMAGES.bulletBlue}'); }
         #sv-link-tooltip .sv-tooltip-tags li.anti { background-image: url('${IMAGES.bulletRed}'); }
         #sv-link-tooltip .sv-tooltip-tags li.squick { background-image: url('${IMAGES.bulletBlack}'); }
+        
+        #sv-link-tooltip .sv-tooltip-synopsis {
+            color: #555;
+            font-style: italic;
+            padding: 3px 0;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 3px;
+        }
+        
+        #sv-link-tooltip a {
+            color: #4297d7;
+            text-decoration: none;
+        }
+        
+        #sv-link-tooltip a:hover {
+            text-decoration: underline;
+        }
     `);
 
     function fetchCrossOrigin(url) {
@@ -762,7 +779,11 @@
         $table.attr('title', 'No Tags assigned yet');
     }
 
-    function preferenceGauge($table, pos, cur, neu, neg, sqk) {
+    // Pure helper: given attitude counts, return the gauge tooltip text
+    // and the inner HTML for the gauge <table>. Both the panel gauges and
+    // the link tooltip's gauge render through this so their hover text and
+    // bar geometry stay in sync.
+    function preferenceGaugeParts(pos, cur, neu, neg, sqk) {
         let showNeutral = options.showNeutralInGauge;
         let total = pos + cur + (showNeutral ? neu : 0) + neg + sqk;
         
@@ -780,8 +801,6 @@
             sqk > 0 ? `Squick: ${Math.round(sqk * 100 / total)}%` : null
         ].filter(Boolean).join(', ');
         
-        $table.attr('title', tooltip || 'No Tags');
-        
         const html = '<tr>' +
             (pos > 0 ? `<td style="width: ${pos * 100 / total}%; background-color: #8BCC8A"></td>` : '') +
             (cur > 0 ? `<td style="width: ${cur * 100 / total}%; background-color: #F2D04A"></td>` : '') +
@@ -790,7 +809,13 @@
             (sqk > 0 ? `<td style="width: ${sqk * 100 / total}%; background-color: black"></td>` : '') +
             '</tr>';
         
-        $table.html(html);
+        return { tooltip: tooltip || 'No Tags', html };
+    }
+
+    function preferenceGauge($table, pos, cur, neu, neg, sqk) {
+        const parts = preferenceGaugeParts(pos, cur, neu, neg, sqk);
+        $table.attr('title', parts.tooltip);
+        $table.html(parts.html);
     }
 
     function countAttitudes($list) {
@@ -863,12 +888,26 @@
         };
     }
 
-    function buildTooltipContent(tagIds, chapters, words, fullTitle) {
+    function buildTooltipContent(tagIds, meta, fullTitle) {
         let headerHtml = '';
         
         if (fullTitle) {
             headerHtml = `<div style="font-weight: bold; padding: 3px 0; border-bottom: 1px solid #ddd; margin-bottom: 3px;">${fullTitle}</div>`;
         }
+        
+        if (meta && meta.author) {
+            const authorHtml = meta.authorUrl
+                ? `<a href="/Authors/${meta.authorUrl}.html" style="color: #4297d7; text-decoration: none;">${meta.author}</a>`
+                : meta.author;
+            headerHtml += `<div style="padding: 1px 0 3px 0; border-bottom: 1px solid #ddd; margin-bottom: 3px;">by ${authorHtml}</div>`;
+        }
+        
+        if (meta && meta.synopsis) {
+            headerHtml += `<div class="sv-tooltip-synopsis">${meta.synopsis}</div>`;
+        }
+        
+        const chapters = meta ? meta.chapters : 0;
+        const words = meta ? meta.words : 0;
         
         if (chapters > 0 || words > 0) {
             const parts = [];
@@ -902,20 +941,8 @@
         
         tags.sort((a, b) => a.order - b.order);
         
-        let gaugeHtml = '';
-        {
-            let showNeutral = options.showNeutralInGauge;
-            let total = pos + cur + (showNeutral ? neu : 0) + neg + sqk;
-            if (total === 0) { neu = 1; total = 1; showNeutral = true; }
-            
-            gaugeHtml = '<div class="sv-gauge"><table><tr>' +
-                (pos > 0 ? `<td style="width: ${pos * 100 / total}%; background-color: #8BCC8A"></td>` : '') +
-                (cur > 0 ? `<td style="width: ${cur * 100 / total}%; background-color: #F2D04A"></td>` : '') +
-                (showNeutral && neu > 0 ? `<td style="width: ${neu * 100 / total}%; background-color: #67C0F4"></td>` : '') +
-                (neg > 0 ? `<td style="width: ${neg * 100 / total}%; background-color: #F46C67"></td>` : '') +
-                (sqk > 0 ? `<td style="width: ${sqk * 100 / total}%; background-color: black"></td>` : '') +
-                '</tr></table></div>';
-        }
+        const gaugeParts = preferenceGaugeParts(pos, cur, neu, neg, sqk);
+        const gaugeHtml = `<div class="sv-gauge"><table title="${gaugeParts.tooltip.replace(/"/g, '&quot;')}">${gaugeParts.html}</table></div>`;
         
         const tagsHtml = tags.map(t => {
             const pathPrefix = t.parentPath.length 
@@ -953,7 +980,8 @@
 
     function showLinkTooltip($link, data, fullTitle) {
         const $tooltip = $('#sv-link-tooltip');
-        $tooltip.html(buildTooltipContent(data.tagIds, data.chapters, data.words, fullTitle));
+        const meta = { chapters: data.chapters, words: data.words, author: data.author, authorUrl: data.authorUrl, synopsis: data.synopsis };
+        $tooltip.html(buildTooltipContent(data.tagIds, meta, fullTitle));
         positionTooltip($link);
         $tooltip.show();
     }
@@ -974,6 +1002,27 @@
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         
+        // Author and synopsis appear on the title index page regardless of
+        // chapter-list structure, so pull them out first.
+        const byline = doc.querySelector('h3.byline');
+        let author = '';
+        let authorUrl = '';
+        if (byline) {
+            const authorLink = byline.querySelector('a[href]');
+            if (authorLink) {
+                author = authorLink.textContent.trim();
+                const match = authorLink.getAttribute('href').match(/\/Authors\/([^/]+)\.html?$/i);
+                if (match) authorUrl = match[1];
+            } else {
+                // "by Foo" with no link
+                const text = byline.textContent.trim();
+                author = text.replace(/^by\s+/i, '');
+            }
+        }
+        
+        const synopsisEl = doc.querySelector('section.synopsis');
+        const synopsis = synopsisEl ? synopsisEl.textContent.trim() : '';
+        
         const table = doc.querySelector('table.index#index');
         if (table) {
             const rows = table.querySelectorAll('tr');
@@ -992,7 +1041,7 @@
                 }
             });
             
-            return { chapters, words: totalWords };
+            return { chapters, words: totalWords, author, authorUrl, synopsis };
         }
         
         const chapterDiv = doc.querySelector('div.chapter');
@@ -1000,11 +1049,15 @@
             const text = chapterDiv.textContent;
             const wordMatch = text.match(/\((\d[\d,]*)\s*words?\)/i);
             if (wordMatch) {
-                return { chapters: 1, words: parseInt(wordMatch[1].replace(/,/g, ''), 10) };
+                return {
+                    chapters: 1,
+                    words: parseInt(wordMatch[1].replace(/,/g, ''), 10),
+                    author, authorUrl, synopsis
+                };
             }
         }
         
-        return { chapters: 0, words: 0 };
+        return { chapters: 0, words: 0, author, authorUrl, synopsis };
     }
 
     async function fetchStoryMetadata(titleUrl) {
@@ -1016,7 +1069,14 @@
     async function fetchTitleTagsForTooltip(titleUrl) {
         const cached = titleTagCache.get(titleUrl);
         if (cached && (Date.now() - cached.timestamp) < TAG_CACHE_TTL) {
-            return { tagIds: cached.tagIds, chapters: cached.chapters, words: cached.words };
+            return {
+                tagIds: cached.tagIds,
+                chapters: cached.chapters,
+                words: cached.words,
+                author: cached.author,
+                authorUrl: cached.authorUrl,
+                synopsis: cached.synopsis
+            };
         }
         
         try {
@@ -1030,6 +1090,9 @@
                 tagIds: tagIds,
                 chapters: metadata.chapters,
                 words: metadata.words,
+                author: metadata.author,
+                authorUrl: metadata.authorUrl,
+                synopsis: metadata.synopsis,
                 timestamp: Date.now()
             };
             
