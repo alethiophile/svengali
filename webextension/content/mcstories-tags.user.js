@@ -1867,7 +1867,38 @@
         
         $('#sv-search-dialog input[type="checkbox"]').on('change', filterAvailableTags);
         
+        // Pre-populate the selected tags from the current saved tag search
+        // (URL fragment or restored session state), so re-opening the
+        // dialog to refine a search starts from the previous selection.
+        prepopulateSearchDialog();
+        
         $('#sv-search-dialog').dialog('open');
+    }
+
+    function prepopulateSearchDialog() {
+        let tagIds = null;
+        
+        const match = location.hash.match(/^#search=([\d,]+)$/);
+        if (match) {
+            tagIds = match[1].split(',').map(Number);
+        } else {
+            try {
+                const state = JSON.parse(sessionStorage.getItem('svSearchState') || 'null');
+                if (state && state.type === 'tags' && Array.isArray(state.tagIds)) {
+                    tagIds = state.tagIds;
+                }
+            } catch (e) {}
+        }
+        
+        if (!tagIds || !tagIds.length) return;
+        
+        const $available = $('#available-tags');
+        tagIds.forEach(tagId => {
+            const $span = $available.find(`span[tagid="${tagId}"]`).first();
+            if ($span.length && !$span.hasClass('selected')) {
+                $span.trigger('click');
+            }
+        });
     }
 
     function filterAvailableTags() {
