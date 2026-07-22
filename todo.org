@@ -1,8 +1,11 @@
 * Todo
 
  - [X] Fix 414 errors on the ClassesForTitles API call
- - [ ] figure out if we need to call ClassesForTitles at all
+ - [X] figure out if we need to call ClassesForTitles at all
+       (answer: not for search results -- the class code is already in the
+       result payload; only used to color the MC Forum copy-link)
  - [X] fix styles leaking in from parent stylesheet
- - [ ] tag add/remove functionality
- - [ ] "stories like this" function
- - [ ] "stories I like" function
+ - [X] tag add/remove functionality
+ - [X] "stories like this" function
+ - [X] "stories I like" function
+       (note: TitlesILike.php currently returns HTTP 500 server-side)

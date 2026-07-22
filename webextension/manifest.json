@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Svengali",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "description": "Display gregariousfrog tags on mcstories.com",
     "author": "Svengali",
 
@@ -13,7 +13,7 @@
         "128": "icons/icon-128.png"
     },
 
-    "permissions": ["storage"],
+    "permissions": ["storage", "clipboardWrite"],
 
     "host_permissions": [
         "https://www.gregariousfrog.com/*"

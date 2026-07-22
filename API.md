@@ -244,7 +244,15 @@ SearchOnText.php?criteria=%22waiting%20to%20happen%22&callback=jsonp
 
 ### TitlesILike.php
 
-Retrieves stories based on tag preferences (recommendation system).
+Retrieves stories based on tag preferences (recommendation system). The
+parameters correspond to the user's attitude codes; each takes a
+comma-separated list of tag IDs. (Note: the original Svengali frontend
+contains a bug where only the last tag of each attitude is sent; the
+intended behavior, visible in commented-out code, is comma-separated
+lists.)
+
+**Status note (2026-07):** this endpoint currently returns HTTP 500 even for
+requests that succeeded in earlier captures. It may be broken server-side.
 
 **URL:** `/TitlesILike.php`
 
@@ -252,15 +260,15 @@ Retrieves stories based on tag preferences (recommendation system).
 
 **Parameters:**
 
-| Parameter  | Type   | Required | Description                  |
-|------------|--------|----------|------------------------------|
-| `mjl`      | string | No       |                              |
-| `mnl`      | string | No       |                              |
-| `cur`      | string | No       |                              |
-| `mnd`      | string | No       |                              |
-| `mjd`      | string | No       |                              |
-| `sqk`      | string | No       |                              |
-| `callback` | string | Yes      | JSONP callback function name |
+| Parameter  | Type   | Required | Description                                    |
+|------------|--------|----------|------------------------------------------------|
+| `mjl`      | string | No       | Tag IDs with "Really Like" (`L`) attitude      |
+| `mnl`      | string | No       | Tag IDs with "Like" (`l`) attitude             |
+| `cur`      | string | No       | Tag IDs with "Curious" (`c`) attitude          |
+| `mnd`      | string | No       | Tag IDs with "Dislike" (`d`) attitude          |
+| `mjd`      | string | No       | Tag IDs with "Really Dislike" (`D`) attitude   |
+| `sqk`      | string | No       | Tag IDs with "Squick" (`s`) attitude           |
+| `callback` | string | Yes      | JSONP callback function name                   |
 
 **Example Request:**
 ```
@@ -310,7 +318,108 @@ SetChapterTag.php?chapterurl=AccidentWaitingToHappen&tagid=225&tagged=0&callback
 }
 ```
 
-**Note:** This endpoint modifies data and may require authentication or session state.
+**Notes:**
+
+- This endpoint modifies data and may require authentication or session state.
+- Tag hierarchy exclusivity (a tag and its ancestors/descendants may not be
+  assigned simultaneously) is enforced **client-side**: when the Svengali
+  frontend assigns a tag, it issues additional `tagged=0` requests for any
+  currently-assigned ancestor or descendant tags.
+- Chapters with `ChapterLocked` = "1" (see GetChapterTags.php) must not be
+  modified; the frontend blocks edits, the server behavior for locked
+  chapters is unknown.
+
+---
+
+### CopyChapterTags.php
+
+Copies all tags from a previous chapter to the current chapter (write
+operation). Used when a chapter has no tags yet and `GetChapterTags.php`
+returned a non-null `PreviousChapterUrl`.
+
+**URL:** `/CopyChapterTags.php`
+
+**Method:** GET
+
+**Parameters:**
+
+| Parameter     | Type   | Required | Description                      |
+|---------------|--------|----------|----------------------------------|
+| `titleurl`    | string | Yes      | URL slug of the story            |
+| `previousurl` | string | Yes      | URL slug of the source chapter   |
+| `chapterurl`  | string | Yes      | URL slug of the target chapter   |
+| `callback`    | string | Yes      | JSONP callback function name     |
+
+**Response:** Same shape as `GetChapterTags.php` (the updated chapter data).
+
+---
+
+### MoreLikeThis.php
+
+Finds stories similar to a given story ("Find more Stories like this one").
+
+**URL:** `/MoreLikeThis.php`
+
+**Method:** GET
+
+**Parameters:**
+
+| Parameter  | Type   | Required | Description                  |
+|------------|--------|----------|------------------------------|
+| `titleurl` | string | Yes      | URL slug of the story        |
+| `callback` | string | Yes      | JSONP callback function name |
+
+**Example Request:**
+```
+MoreLikeThis.php?titleurl=AccidentWaitingToHappen&callback=jsonp
+```
+
+**Response:**
+```json
+{
+  "Titles": [
+    "Recruitment%%Recruitment%%mg%%94",
+    "Fair Share%%FairShare%%mg%%93"
+  ]
+}
+```
+
+Title strings use the same `DisplayName%%URLSlug%%Code%%Score` format as
+`SearchOnTagsV2.php`, where Score is a similarity percentage.
+
+---
+
+### ClassesForTitles.php
+
+Returns the category class code for one or more titles.
+
+**URL:** `/ClassesForTitles.php`
+
+**Method:** GET
+
+**Parameters:**
+
+| Parameter  | Type   | Required | Description                              |
+|------------|--------|----------|------------------------------------------|
+| `ids`      | string | Yes      | Comma-separated list of title URL slugs  |
+| `callback` | string | Yes      | JSONP callback function name             |
+
+**Example Request:**
+```
+ClassesForTitles.php?ids=AccidentWaitingToHappen,BargainMade&callback=jsonp
+```
+
+**Response:**
+```json
+{
+  "Classes": ["AccidentWaitingToHappen%%mg", "BargainMade%%mg"]
+}
+```
+
+**Note:** In the original Svengali frontend this endpoint is only used to
+color the BBCode "MC Forum link" for a single title. Search results already
+carry their class code in the `%%` payload, so calling this endpoint for
+search results is unnecessary.
 
 ---
 

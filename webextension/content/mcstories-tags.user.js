@@ -47,6 +47,15 @@
         searchOnTags: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAnJJREFUeNp8U0tPE1EU/mY6zBTTopQ09kGBpERN1I1piAk1Log7XNQEXWhCSLpRFxg3xrhH4y+QUm11hZjw8B/wA1wYin0kBomFlAK2BWKn7Ty85/Yd1Dtzcufe893znfPdM8Kz5y/QGKaqqqhWq9BqGiqVCkzTFHxDPui63uWjWWCDDomt0+zxDfrg9/uhGRodru+z2TAMeD1ejI6OclznaAV4/XIukMvlMB4cx/WxMbYjgJMwvGmYCN4IoteqQC2reB9/G2ieE6gEwzSW1d9qqJ5mjTOenBx9unDp4t38Xh6y3LMkWXqmKHXyNWyFEdyRGA9M3QxN3p6Eo78fyWQS6XQaW1s/pihfKqHPfhYTtyYw0O9AKpVCJpMhf8hisUAkAJmmaajVaiRYvW7dYGuNr4mRZvITjtZtDYT6B0WTJInPVLtu6JiZmcaVq5d5QFG0cJ8oii1xySTKUa2o+Li4xBiqpAfA3lKxGGWsYcrk8NdBdG11NUwCEjvdBAViRxclTdPx9MksbH12FAtFFAoFlEolRCLRcJPR4RgIP370EPYOzPHxEWKxD/ckuqevG5twu89jN7uL7Z/byGazvJxYLI79/X04nU5sJDbhcrUxOztZXiovSGjowDcYY926NWndewMjCGI7QGc3Nu+ZN9eruUD8XTTwVwzTiotIUUaGBqFYz0CRZXg8LlQr1/BmfgH3H0x/GR4Z5v/FCPsnFGtvF2Y+sgCJUlxe+Qy314vDg0Ps5XPIs5aWZaWVch2zdgqjKFZI5XJ5nTXHzW+JBG8WTddgs9lZK5+sy4yN0vwfhtTxMzuH06PI7Hvj+5+YPwIMAFhcg/3jjz9bAAAAAElFTkSuQmCC',
         settings: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKnRFWHRDcmVhdGlvbiBUaW1lAFNvIDQgSmFuIDIwMDQgMTk6MDg6NDAgKzAxMDAUW3h/AAAAB3RJTUUH0wgICjoR7zTcUgAAAAlwSFlzAAALEgAACxIB0t1+/AAAAARnQU1BAACxjwv8YQUAAALOSURBVHjapZNdSFNhGMef8zU/5uZJcer8jM2BpJSSY5QyKMILEbrxA9JI0IsKoaQVNYmQCOqqwUSkGWSkkCDhLlplCpFpXUgyaxOH1mzL5qZucrZ5tnNO7xYbRkUXPhfnPe/zvs/v/J//eV+AfQb2t+Tg4MLNlJRd3cbG7nWdrs6o15uvMMyOShDYXoPhnGfvXnzvZGDATcbGUIg93NxclSGTUXd6e83PKivz77W0HOvieZH+nwqMxo99WVn8JZcrOFtcLK6tq1OkezxB4HkeRCICfL4dGB5+bRAE6jGGkaKhobOzvwFGRhYCTU0VkmCQBaczAJEIBzSdFh/9/jBEowLYbCvx+erq95DT6S4bHdW5iASgouJ0AY7jap7HgKIIyMxMheVlD1JAgFQqQgAOsrNpKCjIRS1GKJvNsbq0NP0h3nNPz1Otz+eRMIwcLaZDXp4E+vsnBKv166P8fNlGTU35haqqUjGGCQi6BpOT7wKos5lYbRxA09SrtraTFEkS4PEwSCYPXm9wwWy+0RFbV6s/ZYTD0fME0kughyAIrkhkl04COI7fYhiQ8fwv05BE0GjKK5XKt7eLiko2xGK+OZbHMBxycg5Ad/eZcoNh+CEqPRgHuFxb/SbT88sUBXR7+ylgmDBUVysIvz+k57gokGgXSeIIzIHD8QOUShV6R24nFJhMnX2trfefKBR5iwBCKscJyLQI+n0U4LiAJGNxVevrWzA2Zv7G89wkx+GWJCAWLMt11dcfTfV6d5APIeR2DmonjPyIIoWbIJfnglicBjHzpqbudiTqkgD0lQmL5X2P2+2jGCbgLCs7JG9oUJNzc4swP28XNBo1qFQlmFQqOb73JCbPgd3+Yo2ma+ZYNvxyfJzolEq/qAsLS1UWyxt2e9t7xGr97LDbV05sbvqNTufM9H9vmVZ77WJj4y1Wq736IJGrre2S7vf2/hE/AZWMTPXgVqBtAAAAAElFTkSuQmCC',
         help: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAptJREFUeNpkU01IVFEU/u57896dcZqxGLPQEkqLwoRaSBBREmRBkLpqkwRGP5S7khYt+tmFtgisoEUba+Ei1EULFSqHfhZiBPaDEw7l2IDTjDkzZG/Gmfc6584PWgcul3PO9333nPPeEfjHqk4P3c/nnS7HcdwO+YKPEJaui8fxJx2XV2MJo/LKNnYOtxpCjLY21+JgUzWq/JIATAbiqQxeT8cwNvkDK45z7OdA+9gaASZvqpSjV081IbGcw/inBL5E01jOOqgwBXbX+HC0MYBAhQt9g9NYSGaUCAtoLOCil2+f2Yd34TQevoxg/zY/vvUeRuxei7rZ5zjnGcf4UuUa99x1vAETs0lMzSXhNjXcbG9AMLSIup4gXs0sKl8amsozjvHMUwK2bZ+t3VyJ99/TVK6LjqGU+0YjCKyT6H8xr3xp6CrPOMYzr1A9hJxLZuGhF2jaMCnS0julBmhS7FZbvRJgsttQHYPxzCu2DyStHKR0FbvSIW0HmZyNGye3o7HGi4tPQ/B6XDB0DSW8KH4/roACeaXOr7IRHzbdR3ZtwPWRMCK/LHhNHZomigJ5rqAk4GTtvG1K6p36Kgsw8sSDj/SqgM9jQNcKBE3TkMtRBcQrDNFKDEejS6iQOlWh0ww0NQcXEZ9f2gNJPn8BjnOecYxnnhKIPzvX83lmARb15aGX3DQLkwYmzcJM+Gaf45xnHOOZpwR4qLnIm+7xiRlkrBV43Qa8BPbR0C4MhtXNPsc5zzjGMw/FXWHzrz90pVPfcqC/ee9W7Kyvht9rlnch9TuL0GwMkx8iyM+/7V4K3h0gTmrNMrEInR2BjkfXhCfQRoM0y7+rQNb5kxhJDJ2/Q+5XJv+3jausjk6g2F7J+PMkSmWvXue/AgwAAsgW/loR4LMAAAAASUVORK5CYII=',
+        gotoBookmark: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAhlJREFUeNqUUk1rE0EYfnd3ssmsm4/GD2JtilChQaF3FayXHDysghIpXqUePCjtQRAK7V8oWEF66bm5CMVTih8g7D1gi+ChEEWpNaYxX+7O7PjOZFIKBltfeNhnZud59nnfHaO0uOgBwNlHa2ulGGMhs6zPHUrfr87MvMT9JiKFOI84p7mDiCG+ri8tbZDy1iVPrJdmd6vVKFsoQNBuh19837uQz+c+1WqVibGx4pWpqWuF8fGJbDJ5yo3HUzYhtnm3vIomGwREZCABYRgmIQRIOh1PjI7m7t+8tfB05Vlj9vadhYxDkzHTBIIwEaq0jkAUqR0eRSAYU+8i5KYByQee9yJGLBBCwF+ldZiAK8KkQRjCgMtNpg2HltYR4NwaJIi0AT+OgdZhC2xoAjnmUK+HltahQd8pPGQgOT3SYJCAM0UY52DpYUkuKwiCf7TADlpQpIWHqzs7auJt/HL26BaUzhw41Xs9GJmfh/TcHPxEfvwELJDzghu+DyFGl7g6PQ2/0ORwAsMwDtDvs68j0GmeKG9ugryFCdsGh1IYyWSAOo4ykCnqe3vQ2N+HTrcLPVyr34u6vkHQ3r735JWbcik5fdKNn8nSRN76mLteLNp40Hz95l30tlIJanzy22692/v+o/W72eoyvCzbKhlcfCgzyX4SCBeRga3neXxeRjxGLCN8PFfDZ0POGyGHxMWHFWEMvef/UX8EGACalBNFDEPYDwAAAABJRU5ErkJggg==',
+        textSearch: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALXRFWHRDcmVhdGlvbiBUaW1lAGpldS4gNSBk6WMuIDIwMDIgMTI6MjE6MTAgKzAxMDBgO9KGAAAAB3RJTUUH0wIYDy4ua56r7wAAAAlwSFlzAAAK8AAACvABQqw0mAAAAARnQU1BAACxjwv8YQUAAALeSURBVHjapVNdSJNRGH7248bWtvaDYIxpUW5pBmqKpqJikZSQDKnGSEwkhS5M6CKCCBIvJL0vTAq6Ssh+UJDc6sJm5VKn6TTTXE6d7n/z26/bt/VtYEbZlS+cl3POe85znvd53wPs02h7bba0tAgcDkcdjUYrc7vdrwiCeKvX6yP/BVCr1aUsFqtTKBR6MzIyjm9vbx9hMpl0LpcLkiRhMBjmFhYWWnU63bu/ARgJJ5PJtLm5uXkqlUoukUjEfD6fFgqFYLPZsLGxAQ6Hk0qNeoFAcILH443b7XbPDgAz4Sia9MzMTCwtLSXmyVcXFxdhNBohFouhUCjQ3d2dYHupvb3josvt6gn6iXs9j3s9SQZSqVQfCASUHo+Hy2azQTFBQf4prG/6EAkHYXdYkS6TwTi3hLzCKmZmSW3R+OiwYmpyvC8JsE6ZSCQaMplMysLCQp6f8OLbahj1DSrwFRV4398LofAgSHE2DmcdRYDBwKJxXqr/oOmk7+Si1WpnKCHLtRrN8vTsdxwqKIGJAMiDfDDZnJnBgYGhlU07Pq0CRjNAbFL57oi4Y8vLyy5KxEEyGq5jHLsgsPkZsP4wYWr4WVeEjLfFPWty+6olZ+3Li62ZidFr65aNlT37oKmpMYukCzSCNLnUMj8ysrZqOv95TB9IxM5UVcopoW2ThmnPv41UPlADP3ETE+pzomZdute69Trm9L2B11oMh7cRp4vCsLofIBKLg7DRMN96/bcGyJ9lIehVIkqykqXtKTPHaBIadJfvI5ISpy7REScfIa24DXpVM1LELxPndgEYsw+xTS4gGJQm10XjIjjNMeT1dSCw9RNZ2T4QUTn60/3J+NerQ7sAJ5+eBRmdxXRDF/xbXuDOAfjGcuDyfoThyl34I9WwEBwqDd4fCdN3qyCquQVX5AmI/BgIVwGw5gQprIZ5PQpJTSmcrudw39YjVClBqvIGBLU5QIUT4WHrfn8zfgHNG0vhr51CegAAAABJRU5ErkJggg==',
+        titlesILike: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAF8SURBVBgZBcFNiIwBAAbgN5etvQiJOPiuyk/YwqLk52v9NbTtarDGNpbhoCknHKgtOXxDIU60mVI4OOxVbtuchaTkoByUMpoc/NTjeSIi0irPd5q9U/2J/uHe7s7mUkQkImeLi1VrcM+cZ56oXLJusKZaVohEThcz3fve+Oaz1+bdctdNNUPdFBKZqu54658v2q54pKvlsmt2SCWpleODl75aMKvtu3MWNJ02oymDlCk7N7zwR9tHc9pm/TDtpHFNa6WT0d4d930y54E583inoe6YmhHpZX3/oVnP/fTKvF/+emzKpJo9tkk/Rf+2q9qe+uC39x5rqBt30E4bpJ+lvUuuaLmg5ZymhhMm1OwzarX0sqiz33UN06Y1TKmbcNSY7UYMSycpM5hxxnF1dZPG1YzZaZOVMkgZSbXOpGMOOeKIA/baaqNVhqSSSIp01xhV2mWrLTZZa7Eh6aaQiKRIlcESK6y23LAhGaRKIRIRkZTppJd++umlk1JE5D9AhzZjNC9N+QAAAABJRU5ErkJggg==',
+        moreLikeThis: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAlJJREFUeNqMUzFoFEEUfbO7d/EiohFTXIRTxFyTYCEhqRUrIWmCQbCw0aDYiAYtBU0jGgIWNpaSxnCNgqSw0MImhSgIgqlMwNMkd3pk725352bGN7N3iXgBM/D3z/7/5/3/358RZ+4vvQQwbmCgFL/G7rqXoHieB98Tr7IZf6JjD+zhe9Pn8KS0jNlLY1BaE2QXACGQCXxMzy+Na/o90QbQRqPWlIgTjXos8fxTBS1GKAti0tQ+JWD2y6ePQDOByyDEdgVo8LCmcSsyaEjg2fmjXRVcff0dIf3iH3tgDQ1p+xaoS4VE7sYAkLQMwkQxSnQYcToFSNJ661KzdIPJxVUkynQ6QJY99GY957dcGGTZSo6dBAQQKQCpQBgbtFpA6UKhq4KLpTL9PvPs4+E+FE+cgiUzEK50csCgrVi7rJMv1pwz5UqQ8QzHtx+1mIdNP4rHh9FSqd+zFYSJdlnCSPEu0GjYG4EzwuoMPQcRNG7gw0eBQmGYE4MhwFML4KYQtYkLqTszTtn2WFkOPdEVDBxYwNAgMDowg+XyY3z+iuvVGoS7D3butpWmNNsc79y/HmTlAgZJS60ODB1+hFoIFPmvNK55NsaOyCI1qIXoQOyMy9Y3kr+Nm2NppVaP5O+2OWBQwiDh+4gVCfMDt/cowu09vgHg3cocHrxJa7P67cpDZ/fzoxNn5e/qMSMjhOtlRBUrP1LZpGxsEuwXpPqCQ73M6EdYq7zHt59saR0lC3nS0fyfNTWHO7k+TOn2M2hWUVqcwS2BvS97u/r/+t+grP4RYAC2JBFWBLJo7QAAAABJRU5ErkJggg==',
+        copyLink: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAADpSURBVCjPY/jPgB8y0EmBHXdWaeu7ef9rHuaY50jU3J33v/VdVqkdN1SBEZtP18T/L/7f/X/wf+O96kM3f9z9f+T/xP8+XUZsYAWGfsUfrr6L2Ob9J/X/pP+V/1P/e/+J2LbiYfEHQz+ICV1N3yen+3PZf977/9z/Q//X/rf/7M81Ob3pu1EXWIFuZvr7aSVBOx1/uf0PBEK3/46/gnZOK0l/r5sJVqCp6Xu99/2qt+v+T/9f+L8CSK77v+pt73vf65qaYAVqzPYGXvdTvmR/z/4ZHhfunP0p+3vKF6/79gZqzPQLSYoUAABKPQ+kpVV/igAAAABJRU5ErkJggg==',
+        forumLink: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAJPSURBVDjLpZPta1JhGMaFPvZ/CH3rL1BqICLzg0EMKmSwmZXWskPhSwQJ2yQzVEYyaRI1ikkOCqISJDU/9IZRKyqn9SWYuBedb+d4ju7quZ/jBvvYuuGC+1z3dX7nOc9zjgaA5n+ksbiWHKGnlbbvcRneR0yLJXge/MC1+99wNfEVwsIXXIl/wuX5IqbufoBz7h288UKb7uOA6SeVQfRVFf+qqXBuwAH05IPobDALDvAuruIgNTGbUQGehz+50VP6kJjEnoK2qKApymh0ethsiajVu1hb7+BPrYVfa02eH59ODwFsw6jkwQByv89BXVlBR1JB210FW20J600GaoiobnR53nrzhQqg3abqM4BCEKYeA4kM1KHVMFCLVtRRUG/J2GhKPH/mxnMVQEfFATs7HLAL6jFJffWVdkHNIYjq1PVnKkC493kPQGp3u3iZTiMUCiGRSCAYDGK1XEZtcwu3hx7NxoUwdDrdYc1U7KMKYJJkGQssEIlEUK1WUalUkMvl+PV8PI5SqcS9QqHAvdHR0VuaS3Pv947mdTYLn8+H4soKZgMBmM1m2Gw2RKNReDwe3pMXYDOCCILQ0Dijb/cA4XAYMzMzHCBJEoxGIzKZDIrFIvL5PFKpFPdoRgC/3y/Sv7B07s4b/mWZJ/ywn3dywEnrRRw7PgKDwQCLxcJFPXknTl/gALvdXt/3Zx1hxZb4nW1SPZlMbi4vLyMWi8HlcsHtdvOePJpRhrL7AFqt9pBerz9qMpl+T05Oth0Oh8jUGxsbszKNsL5JHs0oQ9m/1aYTg/t8sGkAAAAASUVORK5CYII=',
+        copyChapterTags: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAK3RFWHRDcmVhdGlvbiBUaW1lAE1vIDE1IEF1ZyAyMDA1IDExOjMxOjE0ICswMTAw2f4ZegAAAAd0SU1FB9MJAxczMxUJuG0AAAAJcEhZcwAACvAAAArwAUKsNJgAAAAEZ0FNQQAAsY8L/GEFAAABzUlEQVR42mNgoBAwwhgdM3b8B9G/f/8B83/B6F8Q+uev3yAqckJd5AqsJoEMwAcKmpb/r+vbCKIjkPUx4XIaUA/DPyD+/fc/w68//8Bi0SEuDHw8XMuRDWFC1oDiN0ZGsP8YoZ4UFuBmOHv+MgMrC1hgOYYBP3/+whlQIKNLM70ZFvysZ8hKcGEQ5meB28aCUAVx5tnzDxhAjgE5XUSED6iZkQHkg/9Ap+x7tpchdW8sQ6xaGSOmAVBgZCAPZ8vPBbKZf4LZf//9YwiwN2I4c+UQw60X9xgwDIAFwaHj98BOlpESYPjw6x1DTZQ3igXGcnIMM7ccZGDsZTj6v5jBGm4ALP6Zmf6DDQAFHihgf/z4gWIAyCUgDFT0B8UF//79gwcYyDWgKPz/j5Ghb90BiFOZWRjM9KQZLl57wqDwz4Dhccl+exQDfkBj4ecfiCH3Hn9gOOX1AGgQ0Nb/EEPNtkkxBCgFM4Qy5TIcY7DGng5+/Wdi+A3Ef4Ghf+fxR4bbQHzz4Uegwf8ZdPiNGWa5LWG4dP0BZiB+/wEJbRMjWaTUiOwlBoZdCocZXn/7w/D6/SdMA1hZGRjy6udBQwGRgv4juQ4UvKCwAYUH1QAAprXzO7xq+9kAAAAASUVORK5CYII=',
+        locked: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAlNJREFUeNqMU1trE0EYPbM3DV4gllK0D8VbEqvdWPtiffBBEfwVUkUqqUVKqW8+6otKKKVt8IKK/0B8ER98bhsqulrJxmpB0LaWNqhpsruzs+u3m4uJjeAHy8zON+d835wzw3zfRxCMMdTi4aOn04Cfoq+6EuRY5vKlC0O1PXXc3wRTmftfE4n4vtjhg7SJQVUVcM7xcfETcjnz29XUYOc/CcYnJqcTsViqvaMDxlsDG4VCmNsTjUJP6lhbXUUun8+MXBsequEUNIRtOylF0zAzm4WZz09NpG8/DtZHRq8PlC17OBY7RN0IOhrqR5EaCTYtAdeTUKKRwDdpaT74xtN3bi1/3whzTNnWCGkm+GFJ4CyCn44a/K40pFbqOVtrIqhrkEt3GUyUeiA4fCZBQKNRDuSiKh4kn9NUgMkqPDny6sjol7NNGpS56Om9Mgmo2yu2EQmkqrUeFfG9YAI4Fl7fGztTw9UJHMeDtb4I89kNwipkn4ylZTfM7d8bWCnguS6OX3wC7ghsIXCJ3Cuuobv3NGRFw5I5jwcvKzbeHdyNuN4HQdVhFcCF34JAEKvYxAcjSwQqdkQ0dLZVlZZkWp8jeWwkD5yjYi064C6xOr9wNNkPSVbwmTqI7qrkBGnQrZ+EcB3qgOzkaEEQtMWpg3ezYUWFrvDA+fYquaAOZuCRQ3pbFxyvxREE2cmIQO87FTpgvs+S+LVrDhw70U8ikZCldTRI8IegWPaNF8/f6FUMgSTUHmjwqBYW5sI7EbwZ24Wx5SJRIk7DTvxfFAlnBpPfAgwATpAaYuysyt8AAAAASUVORK5CYII=',
+        add: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAJvSURBVDjLpZPrS5NhGIf9W7YvBYOkhlkoqCklWChv2WyKik7blnNris72bi6dus0DLZ0TDxW1odtopDs4D8MDZuLU0kXq61CijSIIasOvv94VTUfLiB74fXngup7nvrnvJABJ/5PfLnTTdcwOj4RsdYmo5glBWP6iOtzwvIKSWstI0Wgx80SBblpKtE9KQs/We7EaWoT/8wbWP61gMmCH0lMDvokT4j25TiQU/ITFkek9Ow6+7WH2gwsmahCPdwyw75uw9HEO2gUZSkfyI9zBPCJOoJ2SMmg46N61YO/rNoa39Xi41oFuXysMfh36/Fp0b7bAfWAH6RGi0HglWNCbzYgJaFjRv6zGuy+b9It96N3SQvNKiV9HvSaDfFEIxXItnPs23BzJQd6DDEVM0OKsoVwBG/1VMzpXVWhbkUM2K4oJBDYuGmbKIJ0qxsAbHfRLzbjcnUbFBIpx/qH3vQv9b3U03IQ/HfFkERTzfFj8w8jSpR7GBE123uFEYAzaDRIqX/2JAtJbDat/COkd7CNBva2cMvq0MGxp0PRSCPF8BXjWG3FgNHc9XPT71Ojy3sMFdfJRCeKxEsVtKwFHwALZfCUk3tIfNR8XiJwc1LmL4dg141JPKtj3WUdNFJqLGFVPC4OkR4BxajTWsChY64wmCnMxsWPCHcutKBxMVp5mxA1S+aMComToaqTRUQknLTH62kHOVEE+VQnjahscNCy0cMBWsSI0TCQcZc5ALkEYckL5A5noWSBhfm2AecMAjbcRWV0pUTh0HE64TNf0mczcnnQyu/MilaFJCae1nw2fbz1DnVOxyGTlKeZft/Ff8x1BRssfACjTwQAAAABJRU5ErkJggg==',
         bulletGreen: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAEGSURBVHjajJA9aoVAEMdHd5GHimhlsXiAgDdI8ZpXbZH+gfdIlRTJDZIrPAjkAJ4kVRQsxEIbLfzADyQzwyssM/Bn+c/8dmYY4/J9gXtcUQlK332KuqG+yMht2+h9833/JYoiUEoxVVWVLstSd133gPZVqCd19TzvI45jQBj2fWc5jsO+bdvzOI6/clmWJAxDEELAPM9wDMpRrWmaRGJR4w/Isoy7uK7LUN/3MAwDGIZBDTSBQCCO4PcYtm1DEAQ8icB0XVdN+1iWxftRmKbJINYITE3c8VYUBUgpefmjKEc1YsTp8fQzTZPAM5ypC16Au9V1DXmeA+bfccqnETwH/zr4nwADAJ/LgXQQOhtNAAAAAElFTkSuQmCC',
         bulletYellow: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAEsSURBVHjabJDLSsNAFIb/yU1JW02wLkpFENwIblyKoPvsXLio5lUsRR/BJ1Cqght3eQXpyoURhSql2irUSKpkciMGT0IKFhz4Bs45H/8Mhz1fYXIahEkYRW0RbeIyK6QkyZtHs9WNQ231AHMru3nju3dtjJ/OjdC5XaOyyexTNNTq+kV9swWlXMffE3tDDG9a8B17X4pjmLXlbSgyRUf9KVGRgXmajd9sU4oiGFLSx1f3DEppkVJrRdo7Yv4BiTHkDl348V/A3QFi351OVHWU9KVMRCZaAfeMilZBpDCkaZpLgiBgRi2Dcy8TLYH+2O49DiALHJoGghUg72WzzBH3tmBznoruZ7AjiwEW9BCSEGL4GuD+LoDjpMf0yMlkj83RCA+E2en8v/BfAQYATI9/vHF4NqAAAAAASUVORK5CYII=',
         bulletBlue: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAD5SURBVHjadJA7ioRAEIZLERUVVBTMzOcqfYMB472FE+yeYvOBuYGn2HwiExMRfIIKPpCtv3FgWNiCn6K6vq6X8vH9Q6ddWQlLnHHGurMeCLR93+E/HcdJoyiiMAwlVde1qKpKjON44fCmbdt2BRTHMZmmSRxL0HVdMgyD8jxPGX5q67omnueRoii0LAu9G96Qa9s20Tgp+r6nruvItm3i6hLiKjRN06uAAEjzPEsQ/t0syyLf92UngBn/Emih6zodxyEhVVUleFbMMOO9LEuBZf6CgIqiIDDY+sEzXtinQRDIVjCM0jQN5vzCLV93vA3D8GT9e/BfAQYAHzeHwXAWrYgAAAAASUVORK5CYII=',
@@ -85,6 +94,8 @@
     let tooltipTimer = null;
     let tooltipHideTimer = null;
     let currentTooltipLink = null;
+    let chapterLocked = false;
+    let titleClassCache = new Map();
 
     addStyle(`
         * {
@@ -138,6 +149,9 @@
             padding: 3px;
             border-bottom: 1px solid #4297d7;
             background: #e6e6e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         
         #sv-toolbar img {
@@ -1153,7 +1167,6 @@
         preferenceGauge($gauge, pos, cur, neu, neg, sqk);
         
         $('#sv-tab-title-header').removeClass('hidden');
-        setTabHeader('title', 'Tags');
 
         $('#sv-title-loading').hide();
         $('#sv-title-tags').show();
@@ -1169,6 +1182,21 @@
         const tagIds = data.ChapterTags || [];
         const titleTags = data.TitleTags || [];
         
+        chapterLocked = data.ChapterLocked == 1;
+        $('#sv-chapter-lock').toggle(chapterLocked);
+        
+        const canCopyPrevious = !chapterLocked
+            && data.PreviousChapterUrl != null
+            && tagIds.length === 0;
+        $('#sv-btn-copy-chapter-tags')
+            .toggle(canCopyPrevious)
+            .off('click');
+        if (canCopyPrevious) {
+            $('#sv-btn-copy-chapter-tags').on('click', () => {
+                copyPreviousChapterTags(String(data.PreviousChapterUrl));
+            });
+        }
+        
         if (titleTags.length === 0) {
             $('#sv-tab-title-header').addClass('hidden');
             setTabHeader('chapter', 'Tags');
@@ -1178,9 +1206,14 @@
             setTabHeader('chapter', 'Chapter Tags');
         }
         
+        $('#sv-chapter-assigned-only').prop('checked', true);
+        
         if (tagIds.length === 0) {
             $('#sv-chapter-loading').hide();
             $('#sv-chapter-notfound').show();
+            // Keep the (all-hidden) tag list available so unchecking
+            // "Assigned Only" reveals the full tree for tagging.
+            $('#sv-chapter-tags').show();
             
             if (titleTags.length > 0) {
                 showTab('title');
@@ -1212,6 +1245,88 @@
         
         if (titleTags.length > 0) {
             displayTitleTags(titleTags);
+        }
+    }
+
+    // Add or remove a single tag on the current chapter (server side).
+    // The response includes the updated title tag set, which is used to
+    // refresh the title tab when it is visible.
+    async function setServerTag(tagId, tagged) {
+        try {
+            const data = await fetchAPI('SetChapterTag.php', {
+                chapterurl: currentPage.chapterUrl,
+                tagid: tagId,
+                tagged: tagged
+            });
+            if (!$('#sv-tab-title-header').hasClass('hidden') && data.TitleTags) {
+                displayTitleTags(data.TitleTags);
+            }
+        } catch (e) {
+            console.error('Failed to set chapter tag:', e);
+        }
+    }
+
+    // Toggle a tag on the current chapter. Selecting a tag deselects any
+    // selected ancestor or descendant tags (more/less specific versions of
+    // the same concept), mirroring the original Svengali behaviour.
+    function toggleChapterTag($span) {
+        if (chapterLocked) return;
+        if (!currentPage || currentPage.type !== 'chapter') return;
+        
+        const tagId = $span.attr('tagid');
+        
+        if ($span.hasClass('selected')) {
+            $span.removeClass('selected');
+            setServerTag(tagId, 0);
+        } else {
+            $span.parents('li').children('span.selected').each(function() {
+                $(this).removeClass('selected');
+                setServerTag($(this).attr('tagid'), 0);
+            });
+            $span.addClass('selected');
+            setServerTag(tagId, 1);
+            $span.parent().find('ul li span.selected').each(function() {
+                $(this).removeClass('selected');
+                setServerTag($(this).attr('tagid'), 0);
+            });
+        }
+        
+        if ($('#sv-chapter-tags').find('span.selected').length > 0) {
+            $('#sv-chapter-notfound').hide();
+        }
+        
+        const counts = countAttitudes($('#sv-chapter-tags'));
+        preferenceGauge($('#sv-chapter-gauge table'), counts.pos, counts.cur, counts.neu, counts.neg, counts.sqk);
+    }
+
+    // Make the chapter tag list clickable for tagging (chapter pages only).
+    function setupChapterTagEditing() {
+        $('#sv-chapter-tags').find('li:not(.rightarrow) > span[tagid]').each(function() {
+            $(this).css('cursor', 'pointer').on('click', function() {
+                toggleChapterTag($(this));
+            });
+        });
+    }
+
+    async function copyPreviousChapterTags(previousUrl) {
+        $('#sv-btn-copy-chapter-tags').hide();
+        $('#sv-chapter-tags').hide();
+        $('#sv-chapter-notfound').hide();
+        $('#sv-chapter-loading').show();
+        
+        try {
+            const data = await fetchAPI('CopyChapterTags.php', {
+                titleurl: currentPage.titleUrl,
+                previousurl: previousUrl,
+                chapterurl: currentPage.chapterUrl
+            });
+            chapterData = data;
+            displayChapterTags(data);
+        } catch (e) {
+            console.error('Failed to copy chapter tags:', e);
+            $('#sv-chapter-loading').hide();
+            $('#sv-chapter-notfound').show();
+            $('#sv-chapter-tags').show();
         }
     }
 
@@ -1276,70 +1391,255 @@
         }).join(', ');
     }
 
-    async function searchOnTags(tagIds, tagNames) {
-        showTab('search');
-        $('#sv-search-criteria').html(
-            `<div style="font-size: larger; font-weight: bold;">Tag Search</div>` +
-            `<div>${tagNames}</div>`
-        );
+    function fallbackCopy(text) {
+        const $temp = $('<textarea>').css({ position: 'fixed', left: '-1000px' });
+        $('body').append($temp);
+        $temp.val(text).trigger('select');
+        $temp[0].select();
+        document.execCommand('copy');
+        $temp.remove();
+    }
+
+    function copyToClipboard(text, message, title) {
+        const done = () => showInfoDialog(message, title);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, () => {
+                fallbackCopy(text);
+                done();
+            });
+        } else {
+            fallbackCopy(text);
+            done();
+        }
+    }
+
+    const FORUM_CLASS_COLORS = {
+        'fd': 'green',
+        'md': 'goldenrod',
+        'ff': 'red',
+        'mm': 'cyan',
+        'mg': 'purple'
+    };
+
+    function copyLink(linkType) {
+        if (!currentPage || !currentPage.titleUrl) return;
         
-        $('#sv-search-results').hide();
+        const url = `https://www.mcstories.com/${currentPage.titleUrl}/`;
+        
+        if (linkType === 'forum') {
+            // Class is prefetched on page load, so this normally resolves
+            // from cache and the clipboard write stays in the user gesture.
+            const cls = titleClassCache.get(currentPage.titleUrl) || '';
+            const color = FORUM_CLASS_COLORS[cls] || 'black';
+            const link = `[url=${url}][b][color=${color}]${currentPage.titleName}[/color][/b][/url]`;
+            copyToClipboard(link,
+                'An MC Forum-style Link to this Story has been copied to the clipboard.',
+                'Story Link Copied to Clipboard');
+        } else {
+            copyToClipboard(url,
+                'A Link to this Story has been copied to the clipboard.',
+                'Story Link Copied to Clipboard');
+        }
+    }
+
+    function copySearchLink(tagIds) {
+        const link = `https://www.mcstories.com/#search=${tagIds.join(',')}`;
+        copyToClipboard(link,
+            'A Link to this Search has been copied to the clipboard.',
+            'Search Link Copied to Clipboard');
+    }
+
+    function gotoBookmark() {
+        const bookmark = getValue('bookmark', '');
+        if (bookmark) {
+            window.location.href = bookmark;
+        } else {
+            showInfoDialog('No Story has been bookmarked yet. The last Chapter you read is bookmarked automatically.', 'Go to Bookmark');
+        }
+    }
+
+    // Render the search criteria header for a search state object.
+    // States: { type: 'tags', tagIds, tagNames } | { type: 'text', criteria }
+    //       | { type: 'like' } | { type: 'similar', titleUrl, titleName }
+    function renderSearchCriteria(state) {
+        const $criteria = $('#sv-search-criteria');
+        $criteria.empty();
+        
+        if (state.type === 'tags') {
+            const $header = $('<div style="font-size: larger; font-weight: bold;">Tag Search</div>');
+            const $copy = $(`<img src="${IMAGES.copyLink}" title="Copy Search Link to the clipboard" style="width: 16px; height: 16px; vertical-align: middle; margin-left: 5px; cursor: pointer;">`);
+            $copy.on('click', () => copySearchLink(state.tagIds));
+            $header.append($copy);
+            $criteria.append($header);
+            $criteria.append($('<div>').text(state.tagNames));
+        } else if (state.type === 'text') {
+            $criteria.append('<div style="font-size: larger; font-weight: bold;">Text Search</div>');
+            $criteria.append($('<div>').text(state.criteria));
+        } else if (state.type === 'like') {
+            $criteria.append('<div style="font-size: larger; font-weight: bold;">Titles I Would Like</div>');
+        } else if (state.type === 'similar') {
+            const displayTitle = state.titleName || state.titleUrl;
+            const chopped = displayTitle.length > 30
+                ? displayTitle.substring(0, 30).trim() + '…'
+                : displayTitle;
+            const $link = $('<a class="flatlink">')
+                .attr('href', `/${state.titleUrl}/`)
+                .attr('title', displayTitle)
+                .text(chopped);
+            $criteria.append(
+                $('<div style="font-size: larger; font-weight: bold;">')
+                    .text('Similar to ')
+                    .append($link)
+            );
+        }
+    }
+
+    function beginSearch(state) {
+        $('#sv-splash').hide();
+        $('#sv-tabs').addClass('visible');
+        showTab('search');
+        renderSearchCriteria(state);
+        $('#sv-search-results').hide().empty();
         $('#sv-search-loading').show();
+        $('#sv-tab-search-header').removeClass('hidden');
+    }
+
+    function endSearch(state, results, showPercent, emptyMessage) {
+        results = results || [];
+        if (results.length === 0) {
+            $('#sv-search-results').html(`<p style="padding: 10px;">${emptyMessage}</p>`);
+        } else {
+            displaySearchResults(results, showPercent);
+        }
+        
+        state.results = results;
+        state.showPercent = showPercent;
+        sessionStorage.setItem('svSearchState', JSON.stringify(state));
+        
+        if (state.type === 'tags') {
+            history.replaceState(null, '', `#search=${state.tagIds.join(',')}`);
+        } else if (location.hash) {
+            history.replaceState(null, '', location.pathname + location.search);
+        }
+        
+        $('#sv-search-loading').hide();
+        $('#sv-search-results').show();
+    }
+
+    function searchFailed(message) {
+        $('#sv-search-results').html(`<p style="padding: 10px;">${message}</p>`);
+        $('#sv-search-loading').hide();
+        $('#sv-search-results').show();
+    }
+
+    async function searchOnTags(tagIds, tagNames) {
+        const state = { type: 'tags', tagIds: tagIds, tagNames: tagNames };
+        beginSearch(state);
         
         try {
             const data = await fetchAPI('SearchOnTagsV2.php', {
                 tags: tagIds.join(','),
                 rnd: Math.floor((1 + Math.random()) * 0xffffffff).toString()
             });
-            
-            displaySearchResults(data.Titles || [], true);
-            
-            const state = {
-                tagIds: tagIds,
-                tagNames: tagNames,
-                results: data.Titles || []
-            };
-            sessionStorage.setItem('svSearchState', JSON.stringify(state));
-            history.replaceState(null, '', `#search=${tagIds.join(',')}`);
+            endSearch(state, data.Titles, true, 'Sorry, no Stories matching this Tag combination can be found.');
         } catch (e) {
-            console.error('Search failed:', e);
-            $('#sv-search-results').html('<p style="padding: 10px;">Search failed. Please try again.</p>');
+            console.error('Tag search failed:', e);
+            searchFailed('Search failed. Please try again.');
         }
-
-        $('#sv-tab-search-header').removeClass('hidden');
-        $('#sv-search-loading').hide();
-        $('#sv-search-results').show();
     }
 
-    async function fetchClassesForTitles(titleIds) {
-        const CHUNK_SIZE = 50;
-        const classes = {};
+    async function searchOnText(criteria) {
+        const state = { type: 'text', criteria: criteria };
+        beginSearch(state);
         
-        const chunks = [];
-        for (let i = 0; i < titleIds.length; i += CHUNK_SIZE) {
-            chunks.push(titleIds.slice(i, i + CHUNK_SIZE));
+        try {
+            const data = await fetchAPI('SearchOnText.php', { criteria: criteria });
+            endSearch(state, data.Titles, false, 'Sorry, no Stories matching this criteria can be found.');
+        } catch (e) {
+            console.error('Text search failed:', e);
+            searchFailed('Search failed. Please try again.');
         }
+    }
+
+    async function searchMoreLikeThis() {
+        if (!currentPage || !currentPage.titleUrl) return;
         
-        await Promise.all(chunks.map(async (chunk) => {
-            try {
-                const classData = await fetchAPI('ClassesForTitles.php', {
-                    ids: chunk.join(',')
-                });
-                if (classData.Classes) {
-                    classData.Classes.forEach(item => {
-                        const [url, cls] = item.split('%%');
-                        classes[url] = cls;
-                    });
-                }
-            } catch (e) {
-                console.error('Failed to load title classes for chunk:', e);
+        const state = {
+            type: 'similar',
+            titleUrl: currentPage.titleUrl,
+            titleName: currentPage.titleName
+        };
+        beginSearch(state);
+        
+        try {
+            const data = await fetchAPI('MoreLikeThis.php', {
+                titleurl: currentPage.titleUrl
+            });
+            endSearch(state, data.Titles, true, 'Sorry, but this Story appears to be in a league of its own.');
+        } catch (e) {
+            console.error('More-like-this search failed:', e);
+            searchFailed('Search failed. Please try again.');
+        }
+    }
+
+    async function searchTitlesILike() {
+        const byAttitude = { 'L': [], 'l': [], 'c': [], 'd': [], 'D': [], 's': [] };
+        for (const tagId in myAttitudes) {
+            const attitude = myAttitudes[tagId];
+            if (byAttitude[attitude]) {
+                byAttitude[attitude].push(tagId);
             }
-        }));
+        }
         
-        return classes;
+        if (byAttitude['L'].length + byAttitude['l'].length + byAttitude['c'].length === 0) {
+            showInfoDialog(
+                'Set your preferences on some Tags first (right-click a Tag and pick Like, Really Like or Curious).',
+                'Titles I Would Like'
+            );
+            return;
+        }
+        
+        const state = { type: 'like' };
+        beginSearch(state);
+        
+        try {
+            const data = await fetchAPI('TitlesILike.php', {
+                mjl: byAttitude['L'].join(','),
+                mnl: byAttitude['l'].join(','),
+                cur: byAttitude['c'].join(','),
+                mnd: byAttitude['d'].join(','),
+                mjd: byAttitude['D'].join(','),
+                sqk: byAttitude['s'].join(',')
+            });
+            endSearch(state, data.Titles, true, "Sorry, but we can't find anything that you might like.");
+        } catch (e) {
+            console.error('Titles-I-like search failed:', e);
+            searchFailed('Search failed. The server may not support this feature at the moment.');
+        }
     }
 
-    async function displaySearchResults(titles, showPercent) {
+    // Fetch (and cache) the class code (fd/md/ff/mm/mg) for a single title.
+    // Used only for the MC Forum link colour; search results already carry
+    // their class in the result payload.
+    async function fetchTitleClass(titleUrl) {
+        if (titleClassCache.has(titleUrl)) {
+            return titleClassCache.get(titleUrl);
+        }
+        try {
+            const data = await fetchAPI('ClassesForTitles.php', { ids: titleUrl });
+            let cls = '';
+            if (data.Classes && data.Classes[0]) {
+                cls = data.Classes[0].split('%%')[1] || '';
+            }
+            titleClassCache.set(titleUrl, cls);
+            return cls;
+        } catch (e) {
+            console.error('Failed to load title class:', e);
+            return '';
+        }
+    }
+
+    function displaySearchResults(titles, showPercent) {
         const $results = $('#sv-search-results');
         $results.empty();
         
@@ -1359,8 +1659,6 @@
         table.append(header);
         table.append('<tr><td colspan="2" style="height: 5px; font-size: 2pt; border-top: 1px solid black">&nbsp;</td></tr>');
         
-        const titleIds = [];
-        
         titles.forEach(item => {
             if (!item) return;
             
@@ -1369,8 +1667,6 @@
             const titleUrl = parts[1];
             const titleClass = parts[2] || '';
             const matchPercent = parts[3] || '0';
-            
-            titleIds.push(titleUrl);
             
             const isTruncated = titleName.length > 40;
             const displayTitle = isTruncated 
@@ -1401,15 +1697,7 @@
         });
         
         $results.append(table);
-
-        // TODO: unclear if this is actually needed; it may be
-        // redundant with the class data already in the search results
-        if (titleIds.length > 0) {
-            const classes = await fetchClassesForTitles(titleIds);
-            for (const [url, cls] of Object.entries(classes)) {
-                $(`a[url="${url}"]`).addClass(`sv-${cls}`);
-            }
-        }
+        $results.scrollTop(0);
     }
 
     function createSearchDialog() {
@@ -1597,13 +1885,124 @@
         $('#sv-options-dialog').dialog('open');
     }
 
+    function createGeneralDialog() {
+        const dialog = $('<div id="sv-general-dialog" class="sv-dialog" title="" style="display: none;"></div>');
+        $('body').append(dialog);
+        
+        dialog.dialog({
+            autoOpen: false,
+            width: 350,
+            resizable: false,
+            modal: true,
+            buttons: {
+                'Ok': function() {
+                    $(this).dialog('close');
+                }
+            }
+        });
+        
+        return dialog;
+    }
+
+    function showInfoDialog(message, title) {
+        $('#sv-general-dialog')
+            .text(message)
+            .dialog('option', 'title', title || 'Svengali')
+            .dialog('open');
+    }
+
+    function createTextSearchDialog() {
+        const dialog = $(`
+            <div id="sv-text-search-dialog" class="sv-dialog" title="Search Stories for Text" style="display: none;">
+                <div class="ui-widget-header" style="padding: 3px; margin-bottom: 5px;">Search Text</div>
+                <div class="blue-box">
+                    <div style="padding-bottom: 7px;">Enter the word or phrase to search for (single words must be at least 3 letters long). If multiple words or phrases are desired, enter each separately. The first 200 results will be returned in order of match suitability (best matches at the top).</div>
+                    <div style="display: flex; align-items: center; gap: 3px;">
+                        <input id="sv-text-search-input" type="text" style="height: 20px; flex: 1;">
+                        <img id="sv-text-search-add" src="${IMAGES.add}" title="Add to the Search Criteria" style="width: 16px; height: 16px; cursor: pointer;">
+                    </div>
+                </div>
+                <div class="ui-widget-header" style="padding: 3px; margin: 10px 0 5px 0;">Search Criteria</div>
+                <div id="sv-text-search-criteria" class="blue-box" style="height: 80px; overflow: auto; cursor: pointer;"></div>
+            </div>
+        `);
+        
+        $('body').append(dialog);
+        
+        function addCriteria() {
+            const text = $('#sv-text-search-input').val().trim();
+            if (!text) return;
+            
+            const $entry = $('<div title="Click to remove this criteria">')
+                .text(text)
+                .on('click', function() { $(this).remove(); });
+            $('#sv-text-search-criteria').append($entry);
+            
+            $('#sv-text-search-input').val('').trigger('focus');
+        }
+        
+        $('#sv-text-search-add').on('click', addCriteria);
+        $('#sv-text-search-input').on('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addCriteria();
+            }
+        });
+        
+        dialog.dialog({
+            autoOpen: false,
+            width: 350,
+            resizable: false,
+            modal: true,
+            buttons: {
+                'Cancel': function() {
+                    $(this).dialog('close');
+                },
+                'Clear': function() {
+                    $('#sv-text-search-input').val('').trigger('focus');
+                    $('#sv-text-search-criteria').empty();
+                },
+                'Search': function() {
+                    addCriteria();
+                    
+                    const parts = [];
+                    $('#sv-text-search-criteria').children('div').each(function() {
+                        const part = $(this).text();
+                        parts.push(part.match(/\s/) ? `"${part}"` : part);
+                    });
+                    const criteria = parts.join(' ').trim();
+                    if (!criteria) return;
+                    
+                    $(this).dialog('close');
+                    searchOnText(criteria);
+                }
+            }
+        });
+        
+        return dialog;
+    }
+
+    function openTextSearchDialog() {
+        $('#sv-text-search-input').val('');
+        $('#sv-text-search-criteria').empty();
+        $('#sv-text-search-dialog').dialog('open');
+        $('#sv-text-search-input').trigger('focus');
+    }
+
     function createPanel() {
         const panel = $(`
             <div id="sv-panel">
                 <div id="sv-toolbar">
-                    <img id="sv-btn-search" src="${IMAGES.searchOnTags}" title="Search by Tags" style="width: 16px; height: 16px;">
-                    <img id="sv-btn-settings" src="${IMAGES.settings}" title="Settings" style="width: 16px; height: 16px;">
-                    <img id="sv-btn-help" src="${IMAGES.help}" title="Help" style="width: 16px; height: 16px;">
+                    <span>
+                        <img id="sv-btn-bookmark" src="${IMAGES.gotoBookmark}" title="Go to the last Story read" style="width: 16px; height: 16px;">
+                        <img id="sv-btn-search" src="${IMAGES.searchOnTags}" title="Find Stories with specific Tags" style="width: 16px; height: 16px;">
+                        <img id="sv-btn-textsearch" src="${IMAGES.textSearch}" title="Find words and phrases in Stories" style="width: 16px; height: 16px;">
+                        <img id="sv-btn-titlesilike" src="${IMAGES.titlesILike}" title="Find Stories I would like" style="width: 16px; height: 16px;">
+                    </span>
+                    <span>
+                        <img id="sv-btn-settings" src="${IMAGES.settings}" title="Adjust Svengali's Settings" style="width: 16px; height: 16px;">
+                        <img id="sv-btn-help" src="${IMAGES.help}" title="Help" style="width: 16px; height: 16px;">
+                    </span>
                 </div>
                 <div id="sv-content">
                     <div id="sv-splash">
@@ -1622,7 +2021,11 @@
                                 <table></table>
                             </div>
                             <div class="sv-tag-toolbar">
-                                <span></span>
+                                <span>
+                                    <img class="sv-btn-copylink" src="${IMAGES.copyLink}" title="Copy Link to the clipboard" style="width: 16px; height: 16px;">
+                                    <img class="sv-btn-forumlink" src="${IMAGES.forumLink}" title="Copy an MC Forum Link to the clipboard" style="width: 16px; height: 16px;">
+                                    <img class="sv-btn-morelikethis" src="${IMAGES.moreLikeThis}" title="Find more Stories like this one" style="width: 16px; height: 16px;">
+                                </span>
                             </div>
                             <div class="sv-loading" id="sv-title-loading" style="display: none;">
                                 <img src="${IMAGES.inprogress}" alt="Loading...">
@@ -1637,7 +2040,13 @@
                                 <table></table>
                             </div>
                             <div class="sv-tag-toolbar">
-                                <span></span>
+                                <span>
+                                    <img id="sv-btn-copy-chapter-tags" src="${IMAGES.copyChapterTags}" title="Copy the previous Chapter's Tags" style="width: 16px; height: 16px; display: none;">
+                                    <img id="sv-chapter-lock" src="${IMAGES.locked}" title="This Chapter's Tags are locked and may not be changed" style="width: 16px; height: 16px; display: none; cursor: default;">
+                                    <img class="sv-btn-copylink" src="${IMAGES.copyLink}" title="Copy Title Link to the clipboard" style="width: 16px; height: 16px;">
+                                    <img class="sv-btn-forumlink" src="${IMAGES.forumLink}" title="Copy an MC Forum Title Link to the clipboard" style="width: 16px; height: 16px;">
+                                    <img class="sv-btn-morelikethis" src="${IMAGES.moreLikeThis}" title="Find more Stories like this" style="width: 16px; height: 16px;">
+                                </span>
                                 <label class="sv-checkbox-row">
                                     <input type="checkbox" id="sv-chapter-assigned-only" checked>
                                     Assigned Only
@@ -1682,17 +2091,29 @@
             $('#sv-handle-icon').attr('src', newSrc);
         });
         
+        $('#sv-btn-bookmark').on('click', gotoBookmark);
         $('#sv-btn-search').on('click', openSearchDialog);
+        $('#sv-btn-textsearch').on('click', openTextSearchDialog);
+        $('#sv-btn-titlesilike').on('click', searchTitlesILike);
         $('#sv-btn-settings').on('click', openOptionsDialog);
         $('#sv-btn-help').on('click', () => {
             window.open('https://www.gregariousfrog.com/svengali/help.html', '_blank');
         });
+        
+        panel.find('.sv-btn-copylink').on('click', () => copyLink());
+        panel.find('.sv-btn-forumlink').on('click', () => copyLink('forum'));
+        panel.find('.sv-btn-morelikethis').on('click', searchMoreLikeThis);
         
         $('#sv-tab-title-header').on('click', () => showTab('title'));
         $('#sv-tab-chapter-header').on('click', () => showTab('chapter'));
         $('#sv-tab-search-header').on('click', () => showTab('search'));
         
         $('#sv-chapter-assigned-only').on('change', function() {
+            if (!this.checked) {
+                $('#sv-chapter-notfound').hide();
+            } else if ($('#sv-chapter-tags').find('span.selected').length === 0) {
+                $('#sv-chapter-notfound').show();
+            }
             toggleTagView(this.checked, $('#sv-chapter-tags'));
         });
         
@@ -1704,15 +2125,26 @@
         if (saved) {
             try {
                 const state = JSON.parse(saved);
-                if (state.tagIds && state.results) {
-                    history.replaceState(null, '', `#search=${state.tagIds.join(',')}`);
+                if (!state.type && state.tagIds) {
+                    state.type = 'tags';   // legacy state format
+                }
+                if (state.type && state.results) {
+                    if (state.showPercent === undefined) {
+                        state.showPercent = state.type !== 'text';
+                    }
+                    if (state.type === 'tags') {
+                        history.replaceState(null, '', `#search=${state.tagIds.join(',')}`);
+                    }
                     $('#sv-tab-search-header').removeClass('hidden');
                     showTab('search');
-                    $('#sv-search-criteria').html(
-                        `<div style="font-size: larger; font-weight: bold;">Tag Search</div>` +
-                        `<div>${state.tagNames}</div>`
-                    );
-                    displaySearchResults(state.results, true);
+                    renderSearchCriteria(state);
+                    if (state.results.length === 0) {
+                        $('#sv-search-results').html('<p style="padding: 10px;">No results found.</p>');
+                    } else {
+                        displaySearchResults(state.results, state.showPercent);
+                    }
+                    $('#sv-search-loading').hide();
+                    $('#sv-search-results').show();
                     return true;
                 }
             } catch (e) {
@@ -1743,24 +2175,39 @@
         createPanel();
         createSearchDialog();
         createOptionsDialog();
+        createGeneralDialog();
+        createTextSearchDialog();
         
         preferenceGaugeReset($('#sv-title-gauge table'));
         preferenceGaugeReset($('#sv-chapter-gauge table'));
         
+        currentPage = parseCurrentPage();
+        
+        if (currentPage.titleUrl) {
+            // Prefetch the title class so the forum-link copy can resolve
+            // synchronously from cache inside the click gesture.
+            fetchTitleClass(currentPage.titleUrl);
+        }
+        
+        if (currentPage.type === 'chapter') {
+            setValue('bookmark', window.location.pathname);
+        }
+        
         try {
             const tagData = await loadTagHierarchy();
-            console.log(tagData);
             createMasterTags(tagData);
             buildTagOrderMap(tagData);
             setupLinkTooltips();
             
             $('#sv-title-tags').html(cloneMasterTags());
             $('#sv-chapter-tags').html(cloneMasterTags());
+            
+            if (currentPage.type === 'chapter') {
+                setupChapterTagEditing();
+            }
         } catch (e) {
             console.error('Failed to load tag hierarchy:', e);
         }
-        
-        currentPage = parseCurrentPage();
         
         const hasSearchState = restoreSearchState();
         
