@@ -1449,15 +1449,6 @@
             'Search Link Copied to Clipboard');
     }
 
-    function gotoBookmark() {
-        const bookmark = getValue('bookmark', '');
-        if (bookmark) {
-            window.location.href = bookmark;
-        } else {
-            showInfoDialog('No Story has been bookmarked yet. The last Chapter you read is bookmarked automatically.', 'Go to Bookmark');
-        }
-    }
-
     // Render the search criteria header for a search state object.
     // States: { type: 'tags', tagIds, tagNames } | { type: 'text', criteria }
     //       | { type: 'like' } | { type: 'similar', titleUrl, titleName }
@@ -1994,7 +1985,6 @@
             <div id="sv-panel">
                 <div id="sv-toolbar">
                     <span>
-                        <img id="sv-btn-bookmark" src="${IMAGES.gotoBookmark}" title="Go to the last Story read" style="width: 16px; height: 16px;">
                         <img id="sv-btn-search" src="${IMAGES.searchOnTags}" title="Find Stories with specific Tags" style="width: 16px; height: 16px;">
                         <img id="sv-btn-textsearch" src="${IMAGES.textSearch}" title="Find words and phrases in Stories" style="width: 16px; height: 16px;">
                         <img id="sv-btn-titlesilike" src="${IMAGES.titlesILike}" title="Find Stories I would like" style="width: 16px; height: 16px;">
@@ -2091,7 +2081,6 @@
             $('#sv-handle-icon').attr('src', newSrc);
         });
         
-        $('#sv-btn-bookmark').on('click', gotoBookmark);
         $('#sv-btn-search').on('click', openSearchDialog);
         $('#sv-btn-textsearch').on('click', openTextSearchDialog);
         $('#sv-btn-titlesilike').on('click', searchTitlesILike);
@@ -2187,10 +2176,6 @@
             // Prefetch the title class so the forum-link copy can resolve
             // synchronously from cache inside the click gesture.
             fetchTitleClass(currentPage.titleUrl);
-        }
-        
-        if (currentPage.type === 'chapter') {
-            setValue('bookmark', window.location.pathname);
         }
         
         try {
